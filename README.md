@@ -113,7 +113,7 @@ pnpm cli --help
 - [配置参考](./docs/zh/configuration.md) · [Configuration](./docs/en/configuration.md)
 - [运行时 API](./docs/zh/runtime.md) · [Runtime API](./docs/en/runtime.md)
 - [插件使用](./docs/zh/plugins.md) · [Plugins](./docs/en/plugins.md)
-- [插件开发](./docs/zh/plugin-development/README.md) · [Plugin development](./docs/en/plugin-development/README.md)（中英各 17 篇专题）
+- [插件开发](./docs/zh/plugin-development/README.md) · [Plugin development](./docs/en/plugin-development/README.md)
 - [沙箱](./docs/zh/sandbox.md) · [Sandbox](./docs/en/sandbox.md)
 - [部署指南](./docs/zh/deployment.md) · [Deployment](./docs/en/deployment.md)
 - [API 覆盖](./docs/zh/api-coverage.md) · [API coverage](./docs/en/api-coverage.md)
