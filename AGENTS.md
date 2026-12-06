@@ -52,6 +52,7 @@ QQ 官方机器人第三方开发框架与 CLI。CLI 与运行时均使用 Node.
 - `pnpm build` — 构建全部包。
 - `pnpm test` — 运行测试。
 - `pnpm cli --help` — 本地运行 CLI。
+- `pnpm docs:check` — 检查中英双语文档的相对链接与代码块配对。
 - `pnpm e2e:sandbox` — 使用 `~/.openqq/.env` 的沙箱凭证做只读验证（不打印密钥）。
 
 ## 当前版本

@@ -13,6 +13,7 @@
     "test": "pnpm -r test",
     "dev": "pnpm --filter @qqbot-kit/cli dev",
     "cli": "pnpm --filter @qqbot-kit/cli exec tsx src/index.ts",
+    "docs:check": "node scripts/check-docs.mjs",
     "e2e:sandbox": "node scripts/e2e-sandbox.mjs"
   },
   "devDependencies": {
