@@ -1,0 +1,354 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-06",
+  "sources": [
+    "https://bot.q.qq.com/wiki/develop/api-v2/autogen/index.html",
+    "https://bot.q.qq.com/wiki/develop/api-v2/dev-prepare/event-emit/websocket.html",
+    "https://bot.q.qq.com/wiki/develop/api-v2/dev-prepare/event-emit/webhook.html"
+  ],
+  "notes": [
+    "status=full 表示 CLI 有直接命令；status=sdk 表示由官方 SDK 内部自动处理；status=raw 表示通过 qqbot api 兜底。",
+    "部分群接口标注内邀白名单，CLI 会在错误码 11253 时给出提示。",
+    "Webhook 传输当前版本不支持，events.transport 仅保留 websocket。"
+  ],
+  "endpoints": [
+    {
+      "method": "POST",
+      "path": "/v2/users/{user_openid}/messages",
+      "command": "qqbot msg send --target c2c:<openid>",
+      "status": "full"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/users/{user_openid}/stream_messages",
+      "command": "qqbot msg stream --target c2c:<openid>",
+      "status": "full"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/users/{user_openid}/messages/{message_id}",
+      "command": "qqbot msg recall --target c2c:<openid>",
+      "status": "full"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/groups/{group_openid}/messages",
+      "command": "qqbot msg send --target group:<group_openid>",
+      "status": "full"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/groups/{group_openid}/messages/{message_id}",
+      "command": "qqbot msg recall --target group:<group_openid>",
+      "status": "full"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/users/{user_openid}/files",
+      "command": "qqbot media upload --target c2c:<openid>",
+      "status": "full"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/groups/{group_openid}/files",
+      "command": "qqbot media upload --target group:<group_openid>",
+      "status": "full"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/users/{user_id}/upload_prepare",
+      "command": "qqbot media upload --file <big-file>",
+      "status": "sdk"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/groups/{group_id}/upload_prepare",
+      "command": "qqbot media upload --file <big-file>",
+      "status": "sdk"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/users/{user_id}/upload_part_finish",
+      "command": "qqbot media upload --file <big-file>",
+      "status": "sdk"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/groups/{group_id}/upload_part_finish",
+      "command": "qqbot media upload --file <big-file>",
+      "status": "sdk"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/menu",
+      "command": "qqbot menu get",
+      "status": "full"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/menu",
+      "command": "qqbot menu set --file menu.json",
+      "status": "full"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/panels",
+      "command": "qqbot panel list --scope <scope>",
+      "status": "full"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/panels",
+      "command": "qqbot panel create --file panel.json",
+      "status": "full"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/panels/{panel_id}",
+      "command": "qqbot panel get <panel_id>",
+      "status": "full"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/panels/{panel_id}",
+      "command": "qqbot panel update <panel_id> --file panel.json",
+      "status": "full"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/panels/{panel_id}",
+      "command": "qqbot panel delete <panel_id>",
+      "status": "full"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/panels/{panel_id}/target",
+      "command": "qqbot panel target <panel_id>",
+      "status": "full"
+    },
+    {
+      "method": "PUT",
+      "path": "/interactions/{interaction_id}",
+      "command": "qqbot interaction ack <id>",
+      "status": "full"
+    },
+    {
+      "method": "GET",
+      "path": "/guilds/{guild_id}",
+      "command": "qqbot guild info <guild_id>",
+      "status": "full"
+    },
+    {
+      "method": "GET",
+      "path": "/guilds/{guild_id}/channels",
+      "command": "qqbot guild channels <guild_id>",
+      "status": "full"
+    },
+    {
+      "method": "POST",
+      "path": "/guilds/{guild_id}/channels",
+      "command": "qqbot guild channel-admin create <guild_id>",
+      "status": "full"
+    },
+    {
+      "method": "GET",
+      "path": "/channels/{channel_id}",
+      "command": "qqbot guild channel <channel_id>",
+      "status": "full"
+    },
+    {
+      "method": "PATCH",
+      "path": "/channels/{channel_id}",
+      "command": "qqbot guild channel-admin update <channel_id>",
+      "status": "full"
+    },
+    {
+      "method": "DELETE",
+      "path": "/channels/{channel_id}",
+      "command": "qqbot guild channel-admin delete <channel_id>",
+      "status": "full"
+    },
+    {
+      "method": "POST",
+      "path": "/channels/{channel_id}/messages",
+      "command": "qqbot msg send --target channel:<channel_id>",
+      "status": "full"
+    },
+    {
+      "method": "POST",
+      "path": "/dms/{guild_id}/messages",
+      "command": "qqbot msg send --target dm:<guild_id>",
+      "status": "full"
+    },
+    {
+      "method": "GET",
+      "path": "/users/@me",
+      "command": "qqbot bot me",
+      "status": "full"
+    },
+    {
+      "method": "GET",
+      "path": "/users/@me/guilds",
+      "command": "qqbot bot guilds",
+      "status": "full"
+    },
+    {
+      "method": "GET",
+      "path": "/gateway",
+      "command": "qqbot bot verify / qqbot listen",
+      "status": "full"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/generate_url_link",
+      "command": "qqbot bot share",
+      "status": "full"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/users/{user_openid}/info",
+      "command": "qqbot user info <openid>",
+      "status": "full"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/groups/{group_openid}/info",
+      "command": "qqbot group info <group_openid>",
+      "status": "full",
+      "permission": "内邀白名单"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/groups/{group_openid}/bot_state",
+      "command": "qqbot group state <group_openid>",
+      "status": "full",
+      "permission": "内邀白名单"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/groups/{group_openid}/members",
+      "command": "qqbot group members <group_openid>",
+      "status": "full",
+      "permission": "内邀白名单"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/groups/{group_openid}/members/{member_openid}",
+      "command": "qqbot group member <group_openid> <member_openid>",
+      "status": "full",
+      "permission": "内邀白名单"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/groups/{group_openid}/batch_remove_members",
+      "command": "qqbot group remove-members <group_openid> --members ...",
+      "status": "full"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/groups/{group_openid}/join_request_list",
+      "command": "qqbot group join-requests <group_openid>",
+      "status": "full"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/groups/{group_openid}/approval_join_request/{member_openid}",
+      "command": "qqbot group approve <group_openid> <member_openid>",
+      "status": "full"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/groups/join_approval_strategy",
+      "command": "qqbot group join-strategy list",
+      "status": "full"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/groups/join_approval_strategy",
+      "command": "qqbot group join-strategy create --file strategy.json",
+      "status": "full"
+    },
+    {
+      "method": "PATCH",
+      "path": "/v2/groups/join_approval_strategy/{strategy_id}",
+      "command": "qqbot group join-strategy update <id> --file strategy.json",
+      "status": "full"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/groups/join_approval_strategy/{strategy_id}",
+      "command": "qqbot group join-strategy delete <id>",
+      "status": "full"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/groups/join_approval_strategy/{strategy_id}/execute",
+      "command": "qqbot group join-strategy execute <id>",
+      "status": "full"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/groups/join_approval_strategy/{strategy_id}/whitelist_users",
+      "command": "qqbot group join-strategy whitelist <id> --file whitelist.json",
+      "status": "full"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/groups/{group_openid}/member_blacklist",
+      "command": "qqbot group blacklist list <group_openid>",
+      "status": "full",
+      "permission": "内邀白名单"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/groups/{group_openid}/member_blacklist",
+      "command": "qqbot group blacklist add|remove <group_openid>",
+      "status": "full",
+      "permission": "内邀白名单"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/groups/{group_openid}/restrict_chat_setting",
+      "command": "qqbot group mute get <group_openid>",
+      "status": "full"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/groups/{group_openid}/restrict_chat_setting",
+      "command": "qqbot group mute set|clear <group_openid>",
+      "status": "full"
+    }
+  ],
+  "events": {
+    "transport": [
+      "websocket"
+    ],
+    "command": "qqbot listen",
+    "rawEvent": true,
+    "sdkEvents": [
+      "ready",
+      "resumed",
+      "disconnected",
+      "connection",
+      "error",
+      "message",
+      "interaction",
+      "rawEvent"
+    ],
+    "examples": [
+      "C2C_MESSAGE_CREATE",
+      "GROUP_AT_MESSAGE_CREATE",
+      "GROUP_MESSAGE_CREATE",
+      "AT_MESSAGE_CREATE",
+      "DIRECT_MESSAGE_CREATE",
+      "INTERACTION_CREATE",
+      "FRIEND_ADD",
+      "FRIEND_DEL",
+      "GROUP_ADD_ROBOT",
+      "GROUP_DEL_ROBOT",
+      "GROUP_JOIN_REQUEST",
+      "GUILD_CREATE",
+      "CHANNEL_CREATE"
+    ]
+  }
+}
