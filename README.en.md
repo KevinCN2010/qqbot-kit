@@ -56,7 +56,7 @@ Send `/ping` to the bot in QQ. A `pong` reply means the pipeline works.
 - [Configuration](./docs/en/configuration.md) · [配置参考](./docs/zh/configuration.md)
 - [Runtime API](./docs/en/runtime.md) · [运行时 API](./docs/zh/runtime.md)
 - [Plugins](./docs/en/plugins.md) · [插件使用](./docs/zh/plugins.md)
-- [Plugin development](./docs/en/plugin-development/README.md) · [插件开发](./docs/zh/plugin-development/README.md) (17 chapters each)
+- [Plugin development](./docs/en/plugin-development/README.md) · [插件开发](./docs/zh/plugin-development/README.md) 
 - [Deployment](./docs/en/deployment.md) · [部署指南](./docs/zh/deployment.md)
 - [Sandbox](./docs/en/sandbox.md) · [沙箱](./docs/zh/sandbox.md)
 - [API coverage](./docs/en/api-coverage.md) · [API 覆盖](./docs/zh/api-coverage.md)
