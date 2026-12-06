@@ -1,0 +1,51 @@
+{
+  "name": "@qqbot-kit/cli",
+  "version": "0.1.2",
+  "description": "qqbot-kit CLI: manage, scaffold and debug QQ official bots",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "qqbot": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "files": [
+    "dist",
+    "templates"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "node ../../scripts/copy-templates.mjs && tsup",
+    "prepack": "pnpm build",
+    "dev": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@qqbot-kit/core": "workspace:^",
+    "@tencent-connect/qqbot-nodejs": "^1.1.0",
+    "cli-table3": "^0.6.5",
+    "commander": "^15.1.0",
+    "dotenv": "^18.0.10",
+    "jiti": "^2.7.0",
+    "picocolors": "^1.1.1",
+    "qrcode-terminal": "^0.12.0",
+    "semver": "^7.8.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/qrcode-terminal": "^0.12.2",
+    "@types/semver": "^7.8.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "qqbot-kit",
+    "qqbot",
+    "qqbot-bot",
+    "cli",
+    "scaffold"
+  ]
+}

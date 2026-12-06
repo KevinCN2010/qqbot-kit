@@ -1,0 +1,8 @@
+{
+  "name": "js",
+  "description": "JavaScript + WebSocket + standard middleware",
+  "language": "js",
+  "transport": "websocket",
+  "files": ["**/*"],
+  "ignore": ["template.json"]
+}

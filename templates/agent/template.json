@@ -1,0 +1,8 @@
+{
+  "name": "agent",
+  "description": "TypeScript + C2C streaming + group fallback",
+  "language": "ts",
+  "transport": "websocket",
+  "files": ["**/*"],
+  "ignore": ["template.json"]
+}

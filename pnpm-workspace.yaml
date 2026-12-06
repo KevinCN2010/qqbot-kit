@@ -1,0 +1,9 @@
+packages:
+  - packages/*
+  - examples/*
+
+allowBuilds:
+  esbuild: true
+
+minimumReleaseAgeExclude:
+  - croner@11.1.0

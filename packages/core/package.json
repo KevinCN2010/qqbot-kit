@@ -1,0 +1,49 @@
+{
+  "name": "@qqbot-kit/core",
+  "version": "0.1.2",
+  "description": "qqbot-kit runtime: config, DI, lifecycle, plugins, commands and middleware for QQ official bots",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --clean && tsup src/sandbox/runner.ts --format esm --out-dir dist/sandbox --no-dts",
+    "dev": "tsup src/index.ts --format esm --dts --watch",
+    "typecheck": "tsc --noEmit",
+    "pretest": "pnpm build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@tencent-connect/qqbot-nodejs": "^1.1.0",
+    "dotenv": "^18.0.10",
+    "jiti": "^2.7.0",
+    "semver": "^7.8.6",
+    "yargs-parser": "^22.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/semver": "^7.8.0",
+    "@types/yargs-parser": "^21.0.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "qqbot-kit",
+    "qqbot",
+    "qqbot-bot",
+    "framework"
+  ]
+}

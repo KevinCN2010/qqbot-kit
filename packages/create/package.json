@@ -1,0 +1,20 @@
+{
+  "name": "create-qqbot-kit",
+  "version": "0.1.2",
+  "description": "Create a qqbot-kit bot or plugin project",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "create-qqbot-kit": "./index.js"
+  },
+  "main": "./index.js",
+  "files": [
+    "index.js"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "@qqbot-kit/cli": "workspace:^"
+  }
+}

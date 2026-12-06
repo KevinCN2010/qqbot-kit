@@ -1,0 +1,8 @@
+{
+  "name": "minimal",
+  "description": "TypeScript + raw official SDK, no qqbot-kit runtime",
+  "language": "ts",
+  "transport": "websocket",
+  "files": ["**/*"],
+  "ignore": ["template.json"]
+}

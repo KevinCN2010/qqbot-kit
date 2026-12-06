@@ -1,0 +1,24 @@
+{
+  "name": "qqbot-kit-example",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "qqbot dev",
+    "build": "qqbot build",
+    "start": "qqbot start",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@qqbot-kit/core": "workspace:*",
+    "@tencent-connect/qqbot-nodejs": "^1.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.20.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2",
+    "@qqbot-kit/cli": "workspace:*"
+  }
+}

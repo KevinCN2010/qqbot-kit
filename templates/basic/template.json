@@ -1,0 +1,8 @@
+{
+  "name": "basic",
+  "description": "TypeScript + WebSocket + standard middleware",
+  "language": "ts",
+  "transport": "websocket",
+  "files": ["**/*"],
+  "ignore": ["template.json"]
+}

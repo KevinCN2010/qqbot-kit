@@ -1,0 +1,8 @@
+{
+  "name": "plugin",
+  "description": "qqbot-kit plugin package",
+  "language": "ts",
+  "transport": "none",
+  "files": ["**/*"],
+  "ignore": ["template.json"]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "{{name}}",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "@qqbot-kit/core": "{{coreVersion}}",
+    "@tencent-connect/qqbot-nodejs": "{{sdkVersion}}"
+  },
+  "devDependencies": {
+    "@qqbot-kit/cli": "{{cliVersion}}"
+  }
+}

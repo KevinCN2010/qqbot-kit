@@ -1,0 +1,57 @@
+{
+  "name": "@qqbot-kit/plugin-bing-image",
+  "version": "0.1.2",
+  "description": "Daily Bing wallpaper plugin for qqbot-kit (/image)",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --clean",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "peerDependencies": {
+    "@qqbot-kit/core": "^0.1.0"
+  },
+  "devDependencies": {
+    "@qqbot-kit/core": "workspace:*",
+    "tsup": "^9.0.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "qqbot": {
+    "kind": "plugin",
+    "scope": "app",
+    "core": "^0.1.0",
+    "displayName": "Bing Image",
+    "capabilities": [
+      "commands",
+      "media"
+    ],
+    "sandbox": true,
+    "network": [
+      "www.bing.com",
+      "bing.com"
+    ]
+  },
+  "keywords": [
+    "qqbot-kit",
+    "qqbot-kit-plugin",
+    "qqbot",
+    "bing",
+    "wallpaper"
+  ]
+}

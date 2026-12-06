@@ -1,0 +1,10 @@
+{
+  "name": "webhook",
+  "description": "Webhook 模式（暂时不支持）",
+  "language": "ts",
+  "transport": "webhook",
+  "unsupported": true,
+  "unsupportedReason": "Webhook 模式暂时不支持，请使用 WebSocket（basic / agent / minimal / js 模板）。",
+  "files": ["**/*"],
+  "ignore": ["template.json"]
+}

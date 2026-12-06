@@ -1,0 +1,43 @@
+{
+  "name": "@qqbot-kit/testing",
+  "version": "0.1.2",
+  "description": "Testing utilities for qqbot-kit",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --clean",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "@qqbot-kit/core": "^0.1.0",
+    "@tencent-connect/qqbot-nodejs": "^1.1.0"
+  },
+  "devDependencies": {
+    "@qqbot-kit/core": "workspace:*",
+    "@tencent-connect/qqbot-nodejs": "^1.1.0",
+    "zod": "^4.6.7"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "qqbot-kit",
+    "qqbot",
+    "testing"
+  ]
+}

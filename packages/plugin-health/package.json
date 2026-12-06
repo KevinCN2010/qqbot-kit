@@ -1,0 +1,51 @@
+{
+  "name": "@qqbot-kit/plugin-health",
+  "version": "0.1.2",
+  "description": "Health and metrics HTTP endpoints for qqbot-kit",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --clean",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "peerDependencies": {
+    "@qqbot-kit/core": "^0.1.0"
+  },
+  "devDependencies": {
+    "@qqbot-kit/core": "workspace:*",
+    "tsup": "^9.0.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "qqbot": {
+    "kind": "plugin",
+    "scope": "app",
+    "core": "^0.1.0",
+    "displayName": "Health",
+    "capabilities": [
+      "http"
+    ]
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "qqbot-kit",
+    "qqbot-kit-plugin",
+    "qqbot",
+    "health",
+    "metrics"
+  ]
+}
