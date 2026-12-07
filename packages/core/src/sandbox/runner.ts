@@ -303,6 +303,14 @@ const context = {
   },
 } as unknown as PluginContext;
 
+function positionalToObject(keys: string[], positional: unknown[]): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  keys.forEach((key, index) => {
+    out[key] = positional[index];
+  });
+  return out;
+}
+
 function buildCommandContext(message: Record<string, unknown>, extra: Record<string, unknown>): CommandContext {
   const bot = createBotProxy(
     extra.botId as string | undefined,
@@ -411,10 +419,20 @@ async function handleCommand(message: HostMessage): Promise<void> {
   try {
     const command = commandDefs.get(String(message.command));
     if (!command) throw new Error(`sandbox command not found: ${message.command}`);
+    const extra = message as Record<string, unknown>;
     const ctx = buildCommandContext(
       (message.message ?? {}) as Record<string, unknown>,
-      message as Record<string, unknown>,
+      extra,
     );
+    if (command.args) {
+      const keys = Object.keys(command.args.shape);
+      ctx.args = command.args.parse(
+        positionalToObject(keys, Array.isArray(extra.args) ? extra.args : []),
+      );
+    }
+    if (command.options) {
+      ctx.options = command.options.parse(extra.options ?? {});
+    }
     const result = (await command.run(ctx as never)) as CommandResult;
     send({ type: "response", id, ok: true, result });
   } catch (error) {
