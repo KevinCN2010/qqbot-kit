@@ -211,6 +211,9 @@ export class SandboxedPlugin {
     await add(runner);
     await add(dirname(runner));
     await add(join(dirname(runner), "..", ".."));
+    // pnpm store links keep core's dependencies (jiti, etc.) as siblings
+    // under the store's node_modules, not inside the core package.
+    await add(join(dirname(runner), "..", "..", "..", ".."));
     await add(join(dirname(runner), "..", "..", "node_modules"));
     await add(join(dirname(runner), "..", "..", "..", "node_modules"));
     await add(join(dirname(runner), "..", "..", "..", "..", "node_modules"));
