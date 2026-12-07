@@ -1,3 +1,19 @@
+# 发布 core 0.1.4（hotfix）
+
+## 内容
+
+- 修复 npm 插件包使用 `exports` 且未导出 `./package.json` 时无法解析入口的问题。
+
+## 发布
+
+```bash
+node scripts/publish.mjs
+```
+
+脚本会跳过已发布的 0.1.3 包，只发布 core 0.1.4。
+
+---
+
 # 发布 0.1.3
 
 ## 前置

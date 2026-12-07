@@ -43,7 +43,7 @@ QQ 官方机器人第三方开发框架与 CLI。CLI 与运行时均使用 Node.
 - 官方插件：admin、health（可选 Bearer token）、scheduler（支持 `qqbot scheduler` CLI 管理任务）、bing-image（`/image` 每日 Bing 壁纸，沙箱 + Bing 域名白名单）。
 - 官方测试/娱乐插件：fun（`/fun`、`/dice`、`/coin`、`/choose`、`/roll`、`/rps`、`/8ball`、`/fortune`、`/rate`、`/ship`、`/joke`、`/quote`、`/trivia`、`/guess`）、lab（命令/事件/中间件/存储/DI/生命周期/媒体）、lab-sandbox（沙箱命令/存储/fetch/边界）。均已公开到 npm。
 - 模板：basic、agent、minimal、js、plugin；webhook 模板保留在仓库但明确不支持，CLI/运行时直接报错。
-- 测试：core 17 项、CLI 10 项、testing 2 项、bing-image 4 项、fun 15 项、lab 5 项、示例 1 项，共 54 项。
+- 测试：core 18 项、CLI 10 项、testing 2 项、bing-image 4 项、fun 15 项、lab 5 项、示例 1 项，共 55 项。
 
 ## 文档
 
@@ -61,7 +61,7 @@ QQ 官方机器人第三方开发框架与 CLI。CLI 与运行时均使用 Node.
 
 ## 当前版本
 
-`0.1.3`。发布使用 `node scripts/publish.mjs`，需要 npm OTP。
+`core 0.1.4`，CLI 与其余包 `0.1.3`。发布使用 `node scripts/publish.mjs`，需要 npm OTP。
 
 ## 已知边界
 
@@ -70,4 +70,4 @@ QQ 官方机器人第三方开发框架与 CLI。CLI 与运行时均使用 Node.
 - Webhook 模式暂时不支持，CLI/运行时都会直接报错；请使用 WebSocket。
 - 沙箱是进程级最佳努力隔离：文件读取白名单、禁止子进程/Worker/addon，ESM hook + CJS `Module._load` 拦截常见网络模块，`fetch` 走域名白名单代理；仍无法防御自带原生二进制/WASM 网络实现的插件。沙箱不支持中间件、跨插件服务、流式消息和 `localPath` 媒体。
 - 沙箱命令的 zod `args`/`options` 在子进程执行；未声明 `args` 时 `c.args` 是字符串数组。
-- 沙箱 allowlist 已覆盖 pnpm store 的依赖路径（`.../links/@qqbot-kit/core/<ver>/<hash>/node_modules`），修复 npm 安装场景下 `jiti` 读取被拒的问题；该修复尚未发布到 npm。
+- 沙箱 allowlist 已覆盖 pnpm store 的依赖路径（`.../links/@qqbot-kit/core/<ver>/<hash>/node_modules`），修复 npm 安装场景下 `jiti` 读取被拒的问题；已包含在 0.1.3 / 0.1.4。
