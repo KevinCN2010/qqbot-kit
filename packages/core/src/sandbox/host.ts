@@ -40,6 +40,60 @@ interface PendingRequest {
   timer: NodeJS.Timeout;
 }
 
+// Sandboxed plugins only get a minimal, whitelisted environment: the host
+// process may hold bot credentials or other secrets that must never reach
+// untrusted plugin code through `process.env`.
+const SANDBOX_ENV_KEYS = new Set([
+  "PATH",
+  "HOME",
+  "TMPDIR",
+  "TEMP",
+  "TMP",
+  "LANG",
+  "LC_ALL",
+  "TZ",
+  "NODE_ENV",
+  // Windows runtime basics
+  "SystemRoot",
+  "SYSTEMROOT",
+  "SYSTEMDRIVE",
+  "COMSPEC",
+  "PATHEXT",
+  "WINDIR",
+  "USERPROFILE",
+  "APPDATA",
+  "LOCALAPPDATA",
+  "PROGRAMFILES",
+  "COMMONPROGRAMFILES",
+  // debug passthrough
+  "QQBOT_SANDBOX_DEBUG",
+]);
+
+function sandboxEnv(): Record<string, string> {
+  const env: Record<string, string> = {};
+  for (const key of SANDBOX_ENV_KEYS) {
+    const value = process.env[key];
+    if (value !== undefined) env[key] = value;
+  }
+  return env;
+}
+
+// Nearest enclosing node_modules directory, or undefined when `start` sits
+// above any node_modules. Used to cap the fs-read allowlist at the package
+// boundary instead of blindly walking fixed parent levels (which, in dev
+// src/ layouts, used to reach the project root).
+function enclosingNodeModules(start: string): string | undefined {
+  let current = resolve(start);
+  for (let i = 0; i < 32; i += 1) {
+    const candidate = join(current, "node_modules");
+    if (existsSync(candidate)) return candidate;
+    const parent = dirname(current);
+    if (parent === current) return undefined;
+    current = parent;
+  }
+  return undefined;
+}
+
 export interface SandboxedPluginOptions {
   cwd: string;
   pluginName: string;
@@ -122,7 +176,7 @@ export class SandboxedPlugin {
     this.child = fork(runner, [], {
       cwd: this.options.cwd,
       env: {
-        ...process.env,
+        ...sandboxEnv(),
         JITI_FS_CACHE: "false",
         QQBOT_SANDBOX: "1",
       },
@@ -197,7 +251,6 @@ export class SandboxedPlugin {
       timer.unref?.();
     }
   }
-
   private async collectAllowRead(runner: string): Promise<string[]> {
     const paths = new Set<string>();
     const add = async (path: string): Promise<void> => {
@@ -212,8 +265,18 @@ export class SandboxedPlugin {
     await add(dirname(runner));
     await add(join(dirname(runner), "..", ".."));
     // pnpm store links keep core's dependencies (jiti, etc.) as siblings
-    // under the store's node_modules, not inside the core package.
-    await add(join(dirname(runner), "..", "..", "..", ".."));
+    // under the store's node_modules, not inside the core package. Walk up
+    // from the runner's real directory to the nearest enclosing
+    // node_modules instead of blindly adding fixed parent levels: in dev
+    // (src/) layouts the old fixed walk reached the project root, which
+    // exposed .env / qqbot.config.ts / .qqbot/ to sandboxed plugins.
+    try {
+      const realRunnerDir = await realpath(dirname(runner));
+      const storeModules = enclosingNodeModules(realRunnerDir);
+      if (storeModules) await add(storeModules);
+    } catch {
+      // Fall back to the fixed levels below.
+    }
     await add(join(dirname(runner), "..", "..", "node_modules"));
     await add(join(dirname(runner), "..", "..", "..", "node_modules"));
     await add(join(dirname(runner), "..", "..", "..", "..", "node_modules"));
