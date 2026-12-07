@@ -27,7 +27,7 @@ qqbot plugin doctor
 |---|---|---|
 | `插件入口不存在` | 路径错误或未构建 | 检查 `main` / `dist` |
 | `插件 X 没有导出有效的 definePlugin 对象` | 默认导出错误 | `export default definePlugin(...)` |
-| `插件 X 要求 @qqbot-kit/core ^0.1.2，当前版本 ...` | 版本不匹配 | 升级 core 或放宽范围 |
+| `插件 X 要求 @qqbot-kit/core ^0.1.0，当前版本 ...` | 版本不匹配 | 升级 core 或放宽范围 |
 | `插件 X 配置校验失败` | 配置类型/必填项 | 按错误路径修复 |
 | `命令重复注册` | 命令名冲突 | 改名或加前缀 |
 | `插件依赖存在循环` | provide/inject 循环 | 拆分服务 |
@@ -266,11 +266,11 @@ sandbox: localPath is not allowed; use url or buffer
 
 ### 命令参数不对
 
-沙箱不传递 zod schema。手动解析：
+沙箱命令的 zod schema 在子进程执行。检查：
 
-```ts
-const text = (c.args as unknown as string[]).join(" ");
-```
+- `args` / `options` 的类型和范围。
+- 未声明 `args` 时，`c.args` 是字符串数组。
+- 校验失败会作为命令错误返回。
 
 ### 沙箱进程退出
 

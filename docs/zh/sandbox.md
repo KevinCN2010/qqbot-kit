@@ -24,7 +24,7 @@
   "qqbot": {
     "kind": "plugin",
     "scope": "app",
-    "core": "^0.1.2",
+    "core": "^0.1.0",
     "sandbox": true,
     "network": ["api.example.com"]
   }
@@ -172,13 +172,7 @@ ESM 通过 resolve hook，CJS 通过 `Module._load` 补丁。
 
 ### 命令参数
 
-zod `args` / `options` 不跨进程。沙箱内 `c.args` 是字符串数组：
-
-```ts
-const text = (c.args as unknown as string[]).join(" ");
-```
-
-需要严格校验时，用非沙箱插件。
+沙箱命令的 zod schema 在子进程执行。声明 `args` 时 `c.args` 是解析后的对象；未声明时是字符串数组。
 
 ### 中间件
 
@@ -271,7 +265,7 @@ Bing 插件下载并发送图片：成功
 | `network denied` | 域名不在白名单 | 添加域名 |
 | `localPath is not allowed` | 本地路径媒体 | 改 Buffer/URL |
 | `DI container is not available` | 访问容器 | 改非沙箱或存储 |
-| 参数不对 | zod schema 未传递 | 手动解析 |
+| 参数不对 | zod 校验失败 | 检查参数类型和范围 |
 
 ## 12. 相关文档
 

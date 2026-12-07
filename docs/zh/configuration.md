@@ -420,7 +420,7 @@ interface PluginsConfig {
 plugins: {
   entries: [
     "@qqbot-kit/plugin-admin",
-    "@qqbot-kit/plugin-health@^0.1.2",
+    "@qqbot-kit/plugin-health@latest",
     "./src/plugins/welcome.ts",
     { package: "file:../my-plugin", options: { greeting: "hi" } },
   ],

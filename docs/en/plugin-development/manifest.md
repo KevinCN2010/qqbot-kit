@@ -43,11 +43,11 @@ A plain object with an `apply` function also works, but `definePlugin` gives typ
   "types": "./dist/index.d.ts",
   "files": ["dist", "README.md", "LICENSE"],
   "peerDependencies": {
-    "@qqbot-kit/core": "^0.1.2"
+    "@qqbot-kit/core": "^0.1.0"
   },
   "devDependencies": {
-    "@qqbot-kit/core": "^0.1.2",
-    "@qqbot-kit/testing": "^0.1.2",
+    "@qqbot-kit/core": "^0.1.0",
+    "@qqbot-kit/testing": "^0.1.0",
     "tsup": "^9.0.0",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2",
@@ -56,7 +56,7 @@ A plain object with an `apply` function also works, but `definePlugin` gives typ
   "qqbot": {
     "kind": "plugin",
     "scope": "app",
-    "core": "^0.1.2",
+    "core": "^0.1.0",
     "displayName": "Weather",
     "description": "Query city weather",
     "capabilities": ["commands", "storage", "network"],
@@ -102,7 +102,7 @@ A plain object with an `apply` function also works, but `definePlugin` gives typ
 Checked at startup with `semver.satisfies(coreVersion, range, { includePrerelease: true })`. A mismatch prevents startup:
 
 ```text
-Plugin @acme/plugin requires @qqbot-kit/core ^0.1.2, current version 0.2.0
+Plugin @acme/plugin requires @qqbot-kit/core ^0.1.0, current version 0.2.0
 ```
 
 ### displayName and runtime name
@@ -167,10 +167,10 @@ Put `@qqbot-kit/core` in `peerDependencies`:
 ```json
 {
   "peerDependencies": {
-    "@qqbot-kit/core": "^0.1.2"
+    "@qqbot-kit/core": "^0.1.0"
   },
   "devDependencies": {
-    "@qqbot-kit/core": "^0.1.2"
+    "@qqbot-kit/core": "^0.1.0"
   }
 }
 ```
@@ -247,12 +247,12 @@ Command-only, no sandbox:
   "main": "./dist/index.js",
   "files": ["dist"],
   "peerDependencies": {
-    "@qqbot-kit/core": "^0.1.2"
+    "@qqbot-kit/core": "^0.1.0"
   },
   "qqbot": {
     "kind": "plugin",
     "scope": "app",
-    "core": "^0.1.2",
+    "core": "^0.1.0",
     "displayName": "Ping"
   }
 }
@@ -265,7 +265,7 @@ Sandbox with network:
   "qqbot": {
     "kind": "plugin",
     "scope": "app",
-    "core": "^0.1.2",
+    "core": "^0.1.0",
     "sandbox": true,
     "network": ["api.example.com"]
   }

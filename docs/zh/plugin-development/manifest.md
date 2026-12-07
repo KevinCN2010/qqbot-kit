@@ -54,11 +54,11 @@ export default {
   "types": "./dist/index.d.ts",
   "files": ["dist", "README.md", "LICENSE"],
   "peerDependencies": {
-    "@qqbot-kit/core": "^0.1.2"
+    "@qqbot-kit/core": "^0.1.0"
   },
   "devDependencies": {
-    "@qqbot-kit/core": "^0.1.2",
-    "@qqbot-kit/testing": "^0.1.2",
+    "@qqbot-kit/core": "^0.1.0",
+    "@qqbot-kit/testing": "^0.1.0",
     "tsup": "^9.0.0",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2",
@@ -67,7 +67,7 @@ export default {
   "qqbot": {
     "kind": "plugin",
     "scope": "app",
-    "core": "^0.1.2",
+    "core": "^0.1.0",
     "displayName": "天气查询",
     "description": "查询城市天气",
     "capabilities": ["commands", "storage", "network"],
@@ -115,7 +115,7 @@ export default {
 启动时用 `semver.satisfies(coreVersion, range, { includePrerelease: true })` 校验。版本不匹配会直接阻止应用启动：
 
 ```text
-插件 @acme/plugin 要求 @qqbot-kit/core ^0.1.2，当前版本 0.2.0
+插件 @acme/plugin 要求 @qqbot-kit/core ^0.1.0，当前版本 0.2.0
 ```
 
 ### displayName 与运行时名称
@@ -180,10 +180,10 @@ require.resolve("@acme/qqbot-plugin-weather")
 ```json
 {
   "peerDependencies": {
-    "@qqbot-kit/core": "^0.1.2"
+    "@qqbot-kit/core": "^0.1.0"
   },
   "devDependencies": {
-    "@qqbot-kit/core": "^0.1.2"
+    "@qqbot-kit/core": "^0.1.0"
   }
 }
 ```
@@ -260,12 +260,12 @@ tsup src/index.ts src/worker.ts --format esm --dts --clean
   "main": "./dist/index.js",
   "files": ["dist"],
   "peerDependencies": {
-    "@qqbot-kit/core": "^0.1.2"
+    "@qqbot-kit/core": "^0.1.0"
   },
   "qqbot": {
     "kind": "plugin",
     "scope": "app",
-    "core": "^0.1.2",
+    "core": "^0.1.0",
     "displayName": "Ping"
   }
 }
@@ -278,7 +278,7 @@ tsup src/index.ts src/worker.ts --format esm --dts --clean
   "qqbot": {
     "kind": "plugin",
     "scope": "app",
-    "core": "^0.1.2",
+    "core": "^0.1.0",
     "sandbox": true,
     "network": ["api.example.com"]
   }

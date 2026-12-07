@@ -10,7 +10,7 @@ This guide creates an installable, testable plugin from an empty directory and r
 - `@qqbot-kit/cli`
 
 ```bash
-pnpm add -g @qqbot-kit/cli@0.1.2
+pnpm add -g @qqbot-kit/cli@latest
 qqbot --version
 ```
 
@@ -50,12 +50,12 @@ Key `package.json` fields:
   "types": "./dist/index.d.ts",
   "files": ["dist"],
   "peerDependencies": {
-    "@qqbot-kit/core": "^0.1.2"
+    "@qqbot-kit/core": "^0.1.0"
   },
   "qqbot": {
     "kind": "plugin",
     "scope": "app",
-    "core": "^0.1.2",
+    "core": "^0.1.0",
     "displayName": "@acme/qqbot-plugin-hello"
   }
 }

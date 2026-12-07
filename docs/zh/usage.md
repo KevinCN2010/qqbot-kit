@@ -31,14 +31,14 @@ qqbot doctor
 ### 全局安装
 
 ```bash
-pnpm add -g @qqbot-kit/cli@0.1.2
+pnpm add -g @qqbot-kit/cli@latest
 qqbot --version
 ```
 
 ### 不安装直接运行
 
 ```bash
-pnpm dlx @qqbot-kit/cli@0.1.2 --help
+pnpm dlx @qqbot-kit/cli@latest --help
 ```
 
 ### 更新

@@ -1,6 +1,6 @@
 # qqbot-kit Documentation
 
-A third-party framework and CLI for QQ official bots. Current version: **0.1.2**.
+A third-party framework and CLI for QQ official bots. Install the latest release.
 
 > Not affiliated with Tencent. QQ is a trademark of Tencent.
 
@@ -88,7 +88,7 @@ Machine-readable API matrix: [`../api-coverage.json`](../api-coverage.json).
 ## Quick start
 
 ```bash
-pnpm add -g @qqbot-kit/cli@0.1.2
+pnpm add -g @qqbot-kit/cli@latest
 qqbot bot bind --alias main
 qqbot create my-bot --template basic --bot main
 cd my-bot
@@ -109,7 +109,7 @@ Send `/ping` to the bot in QQ. A `pong` reply means the pipeline works.
 ## Conventions
 
 - Examples use pnpm.
-- Version refers to the repository `0.1.2`.
+- Install commands use `@latest`; no hard-coded version.
 - All examples use WebSocket.
 - Chinese and English docs share the same chapter structure.
 

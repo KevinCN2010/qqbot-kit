@@ -23,14 +23,14 @@ qqbot doctor
 ## 2. Install the CLI
 
 ```bash
-pnpm add -g @qqbot-kit/cli@0.1.2
+pnpm add -g @qqbot-kit/cli@latest
 qqbot --version
 ```
 
 Without installing:
 
 ```bash
-pnpm dlx @qqbot-kit/cli@0.1.2 --help
+pnpm dlx @qqbot-kit/cli@latest --help
 ```
 
 Update:

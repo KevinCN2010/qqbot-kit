@@ -22,7 +22,7 @@ It is not a VM or an absolute security boundary.
   "qqbot": {
     "kind": "plugin",
     "scope": "app",
-    "core": "^0.1.2",
+    "core": "^0.1.0",
     "sandbox": true,
     "network": ["api.example.com"]
   }
@@ -138,7 +138,7 @@ ESM uses a resolve hook; CJS patches `Module._load`.
 
 ## 7. Limits
 
-- zod `args` / `options` do not cross the process boundary; `c.args` is a string array.
+- Sandbox command zod schemas run in the child. With `args`, `c.args` is the parsed object; without it, a string array.
 - No middleware.
 - No `provide` / `resolve` / `inject`.
 - No `ctx.stream()` or `bot.openStream`.
@@ -202,7 +202,7 @@ See `packages/core/test/sandbox.test.ts` and `scripts/e2e-sandbox.mjs`.
 | `network denied` | Host not allowlisted | Add the host |
 | `localPath is not allowed` | Local path media | Use Buffer/URL |
 | `DI container is not available` | Container access | Use non-sandbox or storage |
-| Wrong args | zod schema not transferred | Parse manually |
+| Wrong args | zod validation failed | Check types and ranges |
 
 ## 12. Related
 

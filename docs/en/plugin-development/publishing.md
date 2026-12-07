@@ -124,7 +124,7 @@ qqbot plugin doctor
 ```json
 {
   "lockfileVersion": 1,
-  "core": "0.1.2",
+  "core": "<core-version>",
   "plugins": {
     "@acme/qqbot-plugin-hello": {
       "spec": "@acme/qqbot-plugin-hello@^1.0.0",
@@ -191,10 +191,10 @@ pnpm config set registry https://npm.example.com
 ```json
 {
   "peerDependencies": {
-    "@qqbot-kit/core": "^0.1.2"
+    "@qqbot-kit/core": "^0.1.0"
   },
   "qqbot": {
-    "core": "^0.1.2"
+    "core": "^0.1.0"
   }
 }
 ```
@@ -203,7 +203,7 @@ The runtime checks `qqbot.core`; the package manager checks `peerDependencies`.
 
 When core 0.2.0 ships:
 
-- If compatible, widen to `^0.1.2 || ^0.2.0`.
+- If compatible, widen to `^0.1.0 || ^0.2.0`.
 - If breaking, release a plugin major.
 
 ## 12. Common npm errors

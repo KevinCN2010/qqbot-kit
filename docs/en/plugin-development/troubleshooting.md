@@ -23,7 +23,7 @@ Check:
 |---|---|---|
 | `Plugin entry not found` | Wrong path or not built | Check `main` / `dist` |
 | `Plugin X does not export a valid definePlugin object` | Wrong export | `export default definePlugin(...)` |
-| `Plugin X requires @qqbot-kit/core ^0.1.2, current ...` | Version mismatch | Upgrade core or widen the range |
+| `Plugin X requires @qqbot-kit/core ^0.1.0, current ...` | Version mismatch | Upgrade core or widen the range |
 | `Plugin X config validation failed` | Type/missing field | Follow the zod path |
 | `Command already registered` | Name collision | Rename or prefix |
 | `Plugin dependency cycle` | provide/inject cycle | Break the cycle |
@@ -237,11 +237,11 @@ Use `{ buffer }` or `{ url }`.
 
 ### Wrong command args
 
-Sandbox does not transfer zod schemas. Parse manually:
+Sandbox command zod schemas run in the child. Check:
 
-```ts
-const text = (c.args as unknown as string[]).join(" ");
-```
+- `args` / `options` types and ranges.
+- Without `args`, `c.args` is a string array.
+- Validation failures are returned as command errors.
 
 ### Process exit
 

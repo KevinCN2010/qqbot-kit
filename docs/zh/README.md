@@ -1,6 +1,6 @@
 # qqbot-kit 中文文档
 
-QQ 官方机器人第三方开发框架与 CLI。当前版本 **0.1.2**。
+QQ 官方机器人第三方开发框架与 CLI。安装最新版即可。
 
 > 非腾讯官方项目。QQ 是腾讯公司的商标，本项目与腾讯无隶属或背书关系。
 
@@ -88,7 +88,7 @@ QQ 官方机器人第三方开发框架与 CLI。当前版本 **0.1.2**。
 ## 最快上手
 
 ```bash
-pnpm add -g @qqbot-kit/cli@0.1.2
+pnpm add -g @qqbot-kit/cli@latest
 qqbot bot bind --alias main
 qqbot create my-bot --template basic --bot main
 cd my-bot
@@ -109,7 +109,7 @@ pnpm dev
 ## 文档约定
 
 - 命令示例默认使用 pnpm。
-- 版本号以当前仓库 `0.1.2` 为准。
+- 安装命令统一使用 `@latest`，不写死版本。
 - 所有示例使用 WebSocket。
 - 中文与英文文档保持相同章节结构。
 

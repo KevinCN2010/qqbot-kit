@@ -11,7 +11,7 @@ The sandbox runs plugins in a separate Node child process, restricts filesystem 
   "qqbot": {
     "kind": "plugin",
     "scope": "app",
-    "core": "^0.1.2",
+    "core": "^0.1.0",
     "sandbox": true,
     "network": ["api.example.com", "cdn.example.com"]
   }
@@ -150,24 +150,23 @@ node_modules/jiti/
 
 Plugins cannot `import("node:https")` or `require("ws")` directly.
 
-## 6. Command limits
+## 6. Command arguments
 
-Sandbox command zod `args` / `options` do not cross the process boundary. The host sends:
+The host sends positional arguments and options to the child, and the child parses them with its own zod schema:
 
-- positional string array
-- parsed options object
+- `args: z.object(...)`: `c.args` is the parsed object.
+- `options: z.object(...)`: `c.options` is the parsed object.
+- Without `args`: `c.args` is a string array.
 
 ```ts
 ctx.commands.register({
   name: "sandbox-echo",
+  args: z.object({ text: z.string().min(1) }),
   async run(c) {
-    const text = (c.args as unknown as string[]).join(" ");
-    await c.reply(text || "Usage: /sandbox-echo <text>");
+    await c.reply(c.args.text);
   },
 });
 ```
-
-Do not rely on `args: z.object(...)` auto-validation in the sandbox. Put strict commands in non-sandbox plugins or validate manually.
 
 ## 7. Messaging proxy
 
@@ -301,7 +300,7 @@ Manifest:
   "qqbot": {
     "kind": "plugin",
     "scope": "app",
-    "core": "^0.1.2",
+    "core": "^0.1.0",
     "sandbox": true,
     "network": ["api.example.com"]
   }
@@ -332,6 +331,6 @@ See `packages/core/test/sandbox.test.ts` and `scripts/e2e-sandbox.mjs`.
 | `sandbox network denied` | Host not allowlisted | Add the host |
 | `localPath is not allowed` | Local path media | Use Buffer or URL |
 | `DI container is not available` | Container access | Use non-sandbox or storage |
-| Wrong command args | zod schema not transferred | Parse `c.args` manually |
+| Wrong command args | zod validation failed | Check types and ranges |
 
 Next: [Testing](./testing.md).

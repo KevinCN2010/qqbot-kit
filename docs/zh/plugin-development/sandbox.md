@@ -11,7 +11,7 @@
   "qqbot": {
     "kind": "plugin",
     "scope": "app",
-    "core": "^0.1.2",
+    "core": "^0.1.0",
     "sandbox": true,
     "network": ["api.example.com", "cdn.example.com"]
   }
@@ -152,26 +152,23 @@ node_modules/jiti/
 
 这意味着插件不能直接 `import("node:https")` 或 `require("ws")`，但 core 自身可以正常工作。
 
-## 6. 命令限制
+## 6. 命令参数
 
-沙箱命令的 zod `args` / `options` 不会跨进程传递。宿主只发送：
+宿主把位置参数和选项传给子进程，子进程用自己的 zod schema 解析：
 
-- 位置参数数组
-- yargs 解析后的选项对象
-
-因此沙箱内：
+- `args: z.object(...)`：`c.args` 是解析后的对象。
+- `options: z.object(...)`：`c.options` 是解析后的对象。
+- 未声明 `args`：`c.args` 是字符串数组。
 
 ```ts
 ctx.commands.register({
   name: "sandbox-echo",
+  args: z.object({ text: z.string().min(1) }),
   async run(c) {
-    const text = (c.args as unknown as string[]).join(" ");
-    await c.reply(text || "用法：/sandbox-echo <text>");
+    await c.reply(c.args.text);
   },
 });
 ```
-
-不要依赖 `args: z.object(...)` 自动校验。需要严格校验时，把命令放到非沙箱插件，或在命令内手动解析 `c.rawArgs` / `c.args`。
 
 ## 7. 消息代理
 
@@ -307,7 +304,7 @@ export default definePlugin({
   "qqbot": {
     "kind": "plugin",
     "scope": "app",
-    "core": "^0.1.2",
+    "core": "^0.1.0",
     "sandbox": true,
     "network": ["api.example.com"]
   }
@@ -338,6 +335,6 @@ Bing 插件下载并发送图片：成功
 | `sandbox network denied` | 域名不在白名单 | 添加域名 |
 | `localPath is not allowed` | 使用了本地路径 | 改 Buffer 或 URL |
 | `DI container is not available` | 沙箱访问 container | 改用非沙箱或存储 |
-| 命令参数不对 | zod schema 未跨进程 | 手动解析 `c.args` |
+| 命令参数不对 | zod 校验失败 | 检查参数类型和范围 |
 
 下一章：[测试](./testing.md)。

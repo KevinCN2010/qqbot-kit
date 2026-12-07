@@ -8,7 +8,7 @@ and the QQ Open Platform API v2.
 
 [中文 README](./README.md) · [Documentation](./docs/en/README.md)
 
-Current version: **0.1.2**
+Install the latest release
 
 ## Features
 
@@ -35,10 +35,52 @@ Current version: **0.1.2**
 | `@qqbot-kit/plugin-bing-image` | `/image` daily Bing wallpaper |
 | `create-qqbot-kit` | `pnpm create qqbot-kit` |
 
+## Installation
+
+### Global CLI
+
+```bash
+# npm
+npm install -g @qqbot-kit/cli@latest
+
+# pnpm
+pnpm add -g @qqbot-kit/cli@latest
+
+# without installing
+npx @qqbot-kit/cli@latest --version
+```
+
+### Project dependencies
+
+```bash
+# npm
+npm install @qqbot-kit/core@latest
+npm install -D @qqbot-kit/cli@latest
+
+# or pnpm
+pnpm add @qqbot-kit/core@latest
+pnpm add -D @qqbot-kit/cli@latest
+```
+
+### Plugins
+
+```bash
+# npm
+npm install @qqbot-kit/plugin-health@latest
+
+# or pnpm
+pnpm add @qqbot-kit/plugin-health@latest
+```
+
+Or use the CLI:
+
+```bash
+qqbot plugin add @qqbot-kit/plugin-health --yes
+```
+
 ## Quick start
 
 ```bash
-pnpm add -g @qqbot-kit/cli@0.1.2
 qqbot bot bind --alias main
 qqbot create my-bot --template basic --bot main
 cd my-bot

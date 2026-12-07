@@ -37,8 +37,8 @@ qqbot plugin add @qqbot-kit/plugin-health --yes --no-install
 Version:
 
 ```bash
-qqbot plugin add @qqbot-kit/plugin-health@0.1.2 --yes
-qqbot plugin add @qqbot-kit/plugin-health@^0.1.2 --yes
+qqbot plugin add @qqbot-kit/plugin-health@latest --yes
+qqbot plugin add @qqbot-kit/plugin-health@latest --yes
 ```
 
 ### Local
@@ -79,7 +79,7 @@ qqbot plugin list --json
   "$schema": "https://qqbot-kit.dev/schema/plugins.json",
   "plugins": [
     "@qqbot-kit/plugin-admin",
-    "@qqbot-kit/plugin-health@^0.1.2",
+    "@qqbot-kit/plugin-health@latest",
     "./src/plugins/welcome.ts",
     {
       "package": "file:../my-plugin",
@@ -133,11 +133,11 @@ options: { ...config.options, ...manifest.options }
 ```json
 {
   "lockfileVersion": 1,
-  "core": "0.1.2",
+  "core": "<core-version>",
   "plugins": {
     "@qqbot-kit/plugin-health": {
-      "spec": "@qqbot-kit/plugin-health@^0.1.2",
-      "version": "0.1.2",
+      "spec": "@qqbot-kit/plugin-health@latest",
+      "version": "<version>",
       "resolved": "https://registry.npmjs.org/...",
       "integrity": "sha512-...",
       "local": false

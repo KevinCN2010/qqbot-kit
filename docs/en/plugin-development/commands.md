@@ -242,20 +242,20 @@ Catch expected errors for friendly messages.
 
 ## 12. Sandbox commands
 
-Sandbox limitations:
+Sandbox plugins can register commands. The host sends positional arguments and options to the child, and the child parses them with its own zod schema:
 
-- zod `args` / `options` do not cross the process boundary.
-- The host sends positional strings and a yargs options object.
-- `c.args` is a string array; `c.options` is a plain object.
-- Validate manually:
+- With `args`, `c.args` is the parsed object.
+- With `options`, `c.options` is the parsed object.
+- Without `args`, `c.args` is a string array.
+- Validation failures are returned as command errors.
 
 ```ts
 ctx.commands.register(
   defineCommand({
     name: "sandbox-echo",
+    args: z.object({ text: z.string().min(1) }),
     async run(c) {
-      const text = (c.args as unknown as string[]).join(" ");
-      await c.reply(text || "Usage: /sandbox-echo <text>");
+      await c.reply(c.args.text);
     },
   }),
 );

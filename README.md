@@ -8,7 +8,7 @@ QQ 官方机器人第三方开发框架与 CLI。基于
 
 [中文文档](./docs/zh/README.md) · [English documentation](./docs/en/README.md)
 
-当前版本：**0.1.2**
+安装最新版：`@latest`
 
 ## 特性
 
@@ -36,12 +36,52 @@ QQ 官方机器人第三方开发框架与 CLI。基于
 | `@qqbot-kit/plugin-scheduler` | cron 定时消息 |
 | `@qqbot-kit/plugin-bing-image` | `/image` 每日 Bing 壁纸 |
 
+## 安装
+
+### 全局 CLI
+
+```bash
+# npm
+npm install -g @qqbot-kit/cli@latest
+
+# pnpm
+pnpm add -g @qqbot-kit/cli@latest
+
+# 不安装，直接运行
+npx @qqbot-kit/cli@latest --version
+```
+
+### 项目依赖
+
+```bash
+# npm
+npm install @qqbot-kit/core@latest
+npm install -D @qqbot-kit/cli@latest
+
+# 或 pnpm
+pnpm add @qqbot-kit/core@latest
+pnpm add -D @qqbot-kit/cli@latest
+```
+
+### 插件
+
+```bash
+# npm
+npm install @qqbot-kit/plugin-health@latest
+
+# 或 pnpm
+pnpm add @qqbot-kit/plugin-health@latest
+```
+
+也可以直接用 CLI 安装：
+
+```bash
+qqbot plugin add @qqbot-kit/plugin-health --yes
+```
+
 ## 快速开始
 
 ```bash
-# 安装 CLI
-pnpm add -g @qqbot-kit/cli
-
 # 绑定机器人（扫码，或手动 add）
 qqbot bot bind --alias main
 

@@ -135,7 +135,7 @@ qqbot plugin doctor
 ```json
 {
   "lockfileVersion": 1,
-  "core": "0.1.2",
+  "core": "<core-version>",
   "plugins": {
     "@acme/qqbot-plugin-hello": {
       "spec": "@acme/qqbot-plugin-hello@^1.0.0",
@@ -210,10 +210,10 @@ pnpm config set registry https://npm.example.com
 ```json
 {
   "peerDependencies": {
-    "@qqbot-kit/core": "^0.1.2"
+    "@qqbot-kit/core": "^0.1.0"
   },
   "qqbot": {
-    "core": "^0.1.2"
+    "core": "^0.1.0"
   }
 }
 ```
@@ -222,7 +222,7 @@ pnpm config set registry https://npm.example.com
 
 core 发布 0.2.0 时：
 
-- 如果 API 兼容，插件可以把范围改为 `^0.1.2 || ^0.2.0`。
+- 如果 API 兼容，插件可以把范围改为 `^0.1.0 || ^0.2.0`。
 - 如果有破坏性变更，发布插件大版本。
 
 ## 12. 发布到 npm 的常见错误

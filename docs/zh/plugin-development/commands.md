@@ -349,40 +349,29 @@ async run(c) {
 
 ## 12. 沙箱中的命令
 
-沙箱插件可以注册命令，但有以下限制：
+沙箱插件可以注册命令。宿主把位置参数和选项传给子进程，子进程用自己的 zod schema 解析：
 
-- `args` / `options` 的 zod schema 不会跨进程传递。
-- 宿主只把位置参数数组和 yargs 选项对象传给沙箱子进程。
-- 沙箱内 `c.args` 是字符串数组，`c.options` 是解析后的对象。
-- 需要在插件内手动校验：
+- 声明了 `args` 时，`c.args` 是解析后的对象。
+- 声明了 `options` 时，`c.options` 是解析后的对象。
+- 未声明 `args` 时，`c.args` 是字符串数组。
+- 校验失败会作为命令错误返回。
 
 ```ts
-export default definePlugin({
-  name: "@acme/plugin-sandbox-echo",
-  apply(ctx) {
-    ctx.commands.register(
-      defineCommand({
-        name: "sandbox-echo",
-        async run(c) {
-          const text = (c.args as unknown as string[]).join(" ");
-          if (!text) {
-            await c.reply("用法：/sandbox-echo <text>");
-            return;
-          }
-          await c.reply(text);
-        },
-      }),
-    );
-  },
-});
+ctx.commands.register(
+  defineCommand({
+    name: "sandbox-echo",
+    args: z.object({ text: z.string().min(1) }),
+    async run(c) {
+      await c.reply(c.args.text);
+    },
+  }),
+);
 ```
 
 - `c.stream()` 在沙箱中抛错。
 - `c.message.raw` 不可用。
 - `c.services` 不可用。
 - `c.storage` 是代理，仍可用。
-
-需要完整参数校验时，把命令放在非沙箱插件中，或让沙箱命令只接收简单字符串。
 
 ## 13. 多命令插件示例
 
