@@ -42,7 +42,12 @@ export function splitSpec(spec: string): { name: string; range?: string } {
 }
 
 export function isLocalSpec(spec: string): boolean {
-  return spec.startsWith(".") || spec.startsWith("/") || spec.startsWith("file:");
+  return (
+    spec.startsWith(".") ||
+    spec.startsWith("/") ||
+    spec.startsWith("file:") ||
+    spec.startsWith("link:")
+  );
 }
 
 export function entrySpec(entry: PluginEntry): string {
@@ -111,7 +116,8 @@ export async function resolveLockEntry(
   spec: string,
 ): Promise<{ name: string; entry: PluginLockEntry }> {
   if (isLocalSpec(spec)) {
-    const local = spec.startsWith("file:") ? spec.slice("file:".length) : spec;
+    const local =
+      spec.startsWith("file:") || spec.startsWith("link:") ? spec.slice(5) : spec;
     const absolute = resolve(cwd, local);
     let name = spec;
     let version: string | undefined;

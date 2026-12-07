@@ -121,10 +121,24 @@ export function registerPluginCommands(program: Command): void {
           if (!ok) throw new CliError("已取消", "GENERAL");
         }
 
-        if (!isLocalSpec(spec) && options.install !== false) {
+        if (options.install !== false) {
           const pm = projectPackageManager(cwd);
-          const code = await run(pm, ["add", spec], cwd);
-          if (code !== 0) throw new CliError(`安装失败：${spec}`, "GENERAL");
+          if (isLocalSpec(spec)) {
+            const local = spec.startsWith("file:") || spec.startsWith("link:") ? spec.slice(5) : spec;
+            const absolute = resolve(cwd, local);
+            const pkgPath = join(absolute, "package.json");
+            if (existsSync(pkgPath)) {
+              const pkg = JSON.parse(await readFile(pkgPath, "utf8")) as { name?: string };
+              if (pkg.name) {
+                const protocol = spec.startsWith("link:") ? "link" : "file";
+                const code = await run(pm, ["add", `${pkg.name}@${protocol}:${absolute}`], cwd);
+                if (code !== 0) throw new CliError(`安装失败：${spec}`, "GENERAL");
+              }
+            }
+          } else {
+            const code = await run(pm, ["add", spec], cwd);
+            if (code !== 0) throw new CliError(`安装失败：${spec}`, "GENERAL");
+          }
         }
 
         const manifest = await readManifest(cwd);
