@@ -1,0 +1,41 @@
+{
+  "name": "@qqbot-kit/plugin-fun",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Entertainment toolbox for qqbot-kit (test plugin, not published)",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist"],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --clean",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "peerDependencies": {
+    "@qqbot-kit/core": "^0.1.2"
+  },
+  "devDependencies": {
+    "@qqbot-kit/core": "workspace:*",
+    "@qqbot-kit/testing": "workspace:*",
+    "tsup": "^9.0.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "qqbot": {
+    "kind": "plugin",
+    "scope": "app",
+    "core": "^0.1.2",
+    "displayName": "娱乐工具箱",
+    "description": "骰子、猜拳、运势、冷笑话、猜数字等娱乐命令",
+    "capabilities": ["commands", "storage"]
+  },
+  "keywords": ["qqbot-kit", "qqbot-kit-plugin", "fun", "entertainment"]
+}
