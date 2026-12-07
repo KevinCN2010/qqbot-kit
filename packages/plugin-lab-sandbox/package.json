@@ -1,0 +1,57 @@
+{
+  "name": "@qqbot-kit/plugin-lab-sandbox",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sandbox capability lab for qqbot-kit (test plugin, not published)",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --clean",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "peerDependencies": {
+    "@qqbot-kit/core": "^0.1.0"
+  },
+  "devDependencies": {
+    "@qqbot-kit/core": "workspace:*",
+    "tsup": "^9.0.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "qqbot": {
+    "kind": "plugin",
+    "scope": "app",
+    "core": "^0.1.0",
+    "displayName": "沙箱实验室",
+    "description": "覆盖沙箱命令、事件、存储、fetch 白名单与能力边界的测试插件",
+    "capabilities": [
+      "commands",
+      "events",
+      "storage",
+      "network"
+    ],
+    "sandbox": true,
+    "network": [
+      "example.com"
+    ]
+  },
+  "keywords": [
+    "qqbot-kit",
+    "qqbot-kit-plugin",
+    "lab",
+    "sandbox",
+    "test"
+  ]
+}

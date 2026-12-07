@@ -1,0 +1,59 @@
+{
+  "name": "@qqbot-kit/plugin-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Plugin capability lab for qqbot-kit (test plugin, not published)",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": "./dist/index.js",
+    "./service": "./dist/service.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts src/service.ts --format esm --dts --clean",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "peerDependencies": {
+    "@qqbot-kit/core": "^0.1.0"
+  },
+  "devDependencies": {
+    "@qqbot-kit/core": "workspace:*",
+    "@qqbot-kit/testing": "workspace:*",
+    "tsup": "^9.0.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "qqbot": {
+    "kind": "plugin",
+    "scope": "app",
+    "core": "^0.1.0",
+    "displayName": "插件实验室",
+    "description": "覆盖命令、事件、中间件、存储、DI、生命周期与消息发送的测试插件",
+    "capabilities": [
+      "commands",
+      "events",
+      "middleware",
+      "storage",
+      "services",
+      "media"
+    ]
+  },
+  "keywords": [
+    "qqbot-kit",
+    "qqbot-kit-plugin",
+    "lab",
+    "test"
+  ]
+}
