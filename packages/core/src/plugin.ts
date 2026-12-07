@@ -149,9 +149,15 @@ async function resolvePluginEntry(entry: PluginEntry, cwd: string): Promise<{
     const require = createRequire(join(cwd, "package.json"));
     try {
       packageJsonPath = require.resolve(`${packageName}/package.json`);
+    } catch {
+      // Some packages use an exports map without "./package.json".
+    }
+    try {
       resolvedPath = require.resolve(packageName);
     } catch {
       resolvedPath = require.resolve(spec);
+    }
+    if (!packageJsonPath) {
       packageJsonPath = await findPackageJson(dirname(resolvedPath));
     }
   }

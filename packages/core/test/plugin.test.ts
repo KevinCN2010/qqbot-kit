@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { CommandRegistry } from "../src/commands.js";
@@ -58,6 +58,53 @@ describe("plugin manager", () => {
 
     await manager.stop();
     expect((globalThis as { __qqbotCleaned?: boolean }).__qqbotCleaned).toBe(true);
+  });
+
+  it("resolves a package whose exports map omits package.json", async () => {
+    await writeFile(
+      join(dir, "package.json"),
+      JSON.stringify({ name: "test-project", private: true, type: "module" }),
+    );
+    const pluginDir = join(dir, "node_modules", "exports-plugin");
+    await mkdir(join(pluginDir, "dist"), { recursive: true });
+    await writeFile(
+      join(pluginDir, "package.json"),
+      JSON.stringify({
+        name: "exports-plugin",
+        version: "1.0.0",
+        type: "module",
+        exports: { ".": "./dist/index.js" },
+      }),
+    );
+    await writeFile(
+      join(pluginDir, "dist", "index.js"),
+      `export default {
+  name: "exports-plugin",
+  apply(ctx) {
+    ctx.commands.register({ name: "exports-ping", run: () => "pong" });
+  },
+};
+`,
+    );
+
+    const commands = new CommandRegistry();
+    const manager = new PluginManager({
+      cwd: dir,
+      container: new Container(),
+      logger: noopLogger,
+      commands,
+      events: new EventBus(),
+      storage: createStorage({ driver: "memory" }),
+      middleware: createMiddlewareRegistry(),
+      config: { bots: [] },
+      app: {},
+      coreVersion: "0.1.4",
+      scope: "app",
+    });
+
+    const loaded = await manager.load(["exports-plugin"]);
+    expect(loaded.map((item) => item.name)).toContain("exports-plugin");
+    expect(commands.get("exports-ping")).toBeDefined();
   });
 
   it("rejects a missing plugin", async () => {
