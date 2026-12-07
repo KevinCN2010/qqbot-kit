@@ -1,6 +1,6 @@
 # @qqbot-kit/plugin-lab-sandbox
 
-沙箱能力实验室，qqbot-kit 官方测试插件。**不发布到 npm**。
+沙箱能力实验室，qqbot-kit 官方测试插件。
 
 ## 覆盖能力
 
@@ -19,20 +19,16 @@
 
 ## 安装
 
-先构建：
-
 ```bash
-pnpm --filter @qqbot-kit/plugin-lab-sandbox build
+qqbot plugin add @qqbot-kit/plugin-lab-sandbox --yes
 ```
 
-在机器人项目中添加：
+或：
 
-```json
-{
-  "plugins": [
-    "file:/home/YanSui/Project/qqbot-kit/packages/plugin-lab-sandbox"
-  ]
-}
+```bash
+npm install @qqbot-kit/plugin-lab-sandbox@latest
+# 或
+pnpm add @qqbot-kit/plugin-lab-sandbox@latest
 ```
 
 插件清单声明：
@@ -48,9 +44,15 @@ pnpm --filter @qqbot-kit/plugin-lab-sandbox build
 
 `/sandbox-fetch` 访问 `https://example.com`，`/sandbox-fetch-denied` 访问 `https://example.org`，用于验证白名单。
 
+## 本地开发
+
+```bash
+pnpm --filter @qqbot-kit/plugin-lab-sandbox build
+qqbot plugin add file:/home/YanSui/Project/qqbot-kit/packages/plugin-lab-sandbox --yes
+```
+
 ## 说明
 
-- `private: true`，不会被发布。
 - 沙箱命令的 zod `args` 在子进程执行；未声明 `args` 时 `c.args` 是字符串数组。
 - 沙箱不支持中间件、DI、跨插件服务、流式和 `localPath` 媒体；`/sandbox-limits` 会输出这些限制的实际错误。
 - `ctx.app` 在沙箱中只有 `{ cwd }`。

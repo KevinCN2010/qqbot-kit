@@ -13,7 +13,9 @@ QQ 官方机器人第三方开发框架与 CLI。CLI 与运行时均使用 Node.
 - `packages/plugin-health` — 健康检查与指标。
 - `packages/plugin-scheduler` — cron 定时消息。
 - `packages/plugin-bing-image` — `/image` 每日 Bing 壁纸。
-- `packages/plugin-fun` — 娱乐工具箱测试插件（private，不发布）。
+- `packages/plugin-fun` — 娱乐工具箱（npm 公开插件）。
+- `packages/plugin-lab` — 插件能力实验室（npm 公开插件）。
+- `packages/plugin-lab-sandbox` — 沙箱能力实验室（npm 公开插件）。
 - `packages/create` — `create-qqbot-kit`。
 - `templates/` — 脚手架模板。
 - `docs/` — 中英双语文档：`docs/zh/`、`docs/en/`；插件开发拆分为 `docs/zh/plugin-development/` 与 `docs/en/plugin-development/`（各 17 篇）；`docs/api-coverage.json` 为机器可读覆盖矩阵。
@@ -39,9 +41,9 @@ QQ 官方机器人第三方开发框架与 CLI。CLI 与运行时均使用 Node.
 - 插件：npm 包/本地目录、启停、配置校验、依赖排序、`apply(ctx)`、`ctx.effect`、`onReady`/`onStop`、`qqbot.lock.json`、`plugin search`、安装确认。
 - 插件沙箱：独立子进程 + Node permission model + IPC；文件读取白名单、禁止子进程/Worker/addon、ESM hook + CJS `Module._load` 拦截常见网络模块、`fetch` 域名白名单、256MB 堆限制。
 - 官方插件：admin、health（可选 Bearer token）、scheduler（支持 `qqbot scheduler` CLI 管理任务）、bing-image（`/image` 每日 Bing 壁纸，沙箱 + Bing 域名白名单）。
-- 测试插件：fun（`/fun`、`/dice`、`/coin`、`/choose`、`/roll`、`/rps`、`/8ball`、`/fortune`、`/rate`、`/ship`、`/joke`、`/quote`、`/trivia`、`/guess`，private 不发布）。
+- 官方测试/娱乐插件：fun（`/fun`、`/dice`、`/coin`、`/choose`、`/roll`、`/rps`、`/8ball`、`/fortune`、`/rate`、`/ship`、`/joke`、`/quote`、`/trivia`、`/guess`）、lab（命令/事件/中间件/存储/DI/生命周期/媒体）、lab-sandbox（沙箱命令/存储/fetch/边界）。均已公开到 npm。
 - 模板：basic、agent、minimal、js、plugin；webhook 模板保留在仓库但明确不支持，CLI/运行时直接报错。
-- 测试：core 17 项、CLI 10 项、testing 2 项、bing-image 4 项、fun 15 项、示例 1 项，共 49 项。
+- 测试：core 17 项、CLI 10 项、testing 2 项、bing-image 4 项、fun 15 项、lab 5 项、示例 1 项，共 54 项。
 
 ## 文档
 

@@ -62,11 +62,15 @@ function json(value: unknown): string {
 
 export default definePlugin({
   name: "@qqbot-kit/plugin-lab",
-  dependencies: ["@qqbot-kit/plugin-lab-service"],
-  inject: [LAB_SERVICE],
+  provide: [LAB_SERVICE],
   configSchema,
   apply(ctx, rawConfig) {
     const config = configSchema.parse(rawConfig) as LabConfig;
+
+    ctx.provide(LAB_SERVICE, {
+      ping: () => "pong from lab-service",
+      add: (a: number, b: number) => a + b,
+    } satisfies LabService);
 
     ctx.middleware.use(async (c, next) => {
       state.middlewareRuns += 1;

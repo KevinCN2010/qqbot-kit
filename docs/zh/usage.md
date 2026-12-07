@@ -688,6 +688,9 @@ qqbot plugin pack
 | `plugin-health` | `/healthz`、`/readyz`、`/metrics` |
 | `plugin-scheduler` | cron 定时消息 |
 | `plugin-bing-image` | `/image` 每日 Bing 壁纸 |
+| `plugin-fun` | 娱乐工具箱 |
+| `plugin-lab` | 插件能力实验室（测试） |
+| `plugin-lab-sandbox` | 沙箱实验室（测试） |
 
 ### scheduler
 

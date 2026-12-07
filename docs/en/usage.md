@@ -449,6 +449,9 @@ qqbot plugin remove @qqbot-kit/plugin-health
 | `plugin-health` | `/healthz`, `/readyz`, `/metrics` |
 | `plugin-scheduler` | Cron messages |
 | `plugin-bing-image` | `/image` daily Bing wallpaper |
+| `plugin-fun` | Entertainment toolbox |
+| `plugin-lab` | Plugin capability lab (test) |
+| `plugin-lab-sandbox` | Sandbox lab (test) |
 
 ### Scheduler
 

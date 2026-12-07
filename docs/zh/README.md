@@ -15,6 +15,9 @@ QQ 官方机器人第三方开发框架与 CLI。安装最新版即可。
 | `@qqbot-kit/plugin-health` | 健康检查与指标 |
 | `@qqbot-kit/plugin-scheduler` | cron 定时消息 |
 | `@qqbot-kit/plugin-bing-image` | `/image` 每日 Bing 壁纸 |
+| `@qqbot-kit/plugin-fun` | 娱乐工具箱 |
+| `@qqbot-kit/plugin-lab` | 插件能力实验室（测试） |
+| `@qqbot-kit/plugin-lab-sandbox` | 沙箱实验室（测试） |
 | `create-qqbot-kit` | `pnpm create qqbot-kit` |
 
 ## 阅读路径

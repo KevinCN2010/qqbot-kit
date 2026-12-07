@@ -1,6 +1,6 @@
 # @qqbot-kit/plugin-fun
 
-娱乐工具箱，qqbot-kit 官方测试插件。**不发布到 npm**，仅用于本地演示和测试。
+娱乐工具箱，qqbot-kit 官方插件。
 
 ## 命令
 
@@ -21,25 +21,26 @@
 | `/trivia` | 随机冷知识 |
 | `/guess [数字\|stop]` | 猜数字游戏，1-100，10 分钟有效 |
 
-## 安装到本地项目
+## 安装
 
 ```bash
-# 先构建
-pnpm --filter @qqbot-kit/plugin-fun build
+qqbot plugin add @qqbot-kit/plugin-fun --yes
+```
 
-# 在机器人项目中添加本地插件
+或：
+
+```bash
+npm install @qqbot-kit/plugin-fun@latest
+# 或
+pnpm add @qqbot-kit/plugin-fun@latest
+```
+
+## 本地开发
+
+```bash
+pnpm --filter @qqbot-kit/plugin-fun build
 qqbot plugin add file:/home/YanSui/Project/qqbot-kit/packages/plugin-fun --yes
 ```
-
-或者手动写入 `qqbot.plugins.json`：
-
-```json
-{
-  "plugins": ["file:/home/YanSui/Project/qqbot-kit/packages/plugin-fun"]
-}
-```
-
-然后 `pnpm install` 并重启机器人。
 
 ## 测试
 
@@ -52,4 +53,3 @@ pnpm --filter @qqbot-kit/plugin-fun test
 - 所有命令均为纯本地逻辑，不访问网络。
 - `/guess` 使用插件命名空间存储，TTL 10 分钟。
 - 插件是进程内可信代码，未启用沙箱。
-- `private: true`，不会被 `pnpm publish` 发布。

@@ -280,6 +280,30 @@ Commands: `/image`, `/bing`, `/壁纸`, `/每日壁纸`.
 
 Runs in the sandbox with a Bing network allowlist and caches by Beijing date.
 
+### plugin-fun
+
+Entertainment toolbox: `/fun`, `/dice`, `/coin`, `/choose`, `/roll`, `/rps`, `/8ball`, `/fortune`, `/rate`, `/ship`, `/joke`, `/quote`, `/trivia`, `/guess`.
+
+```bash
+qqbot plugin add @qqbot-kit/plugin-fun --yes
+```
+
+### plugin-lab
+
+Plugin capability lab covering commands, events, middleware, storage, DI, lifecycle, and messaging. Commands use the `/lab-` prefix; `/lab-report` is the self-check.
+
+```bash
+qqbot plugin add @qqbot-kit/plugin-lab --yes
+```
+
+### plugin-lab-sandbox
+
+Sandbox capability lab covering sandbox commands, storage, events, `fetch` allowlists, and limits. Commands use the `/sandbox-` prefix; `/sandbox-report` is the self-check.
+
+```bash
+qqbot plugin add @qqbot-kit/plugin-lab-sandbox --yes
+```
+
 ## 9. Local development
 
 ```bash

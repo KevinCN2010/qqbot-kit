@@ -19,8 +19,11 @@ node scripts/publish.mjs
 4. `@qqbot-kit/plugin-health`
 5. `@qqbot-kit/plugin-scheduler`
 6. `@qqbot-kit/plugin-bing-image`
-7. `@qqbot-kit/cli`
-8. `create-qqbot-kit`
+7. `@qqbot-kit/plugin-fun`（0.1.0，新增）
+8. `@qqbot-kit/plugin-lab`（0.1.0，新增）
+9. `@qqbot-kit/plugin-lab-sandbox`（0.1.0，新增）
+10. `@qqbot-kit/cli`
+11. `create-qqbot-kit`
 
 如果 npm 要求 OTP，脚本会在终端中交互式询问。
 

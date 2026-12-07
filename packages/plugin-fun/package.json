@@ -1,7 +1,6 @@
 {
   "name": "@qqbot-kit/plugin-fun",
   "version": "0.1.0",
-  "private": true,
   "description": "Entertainment toolbox for qqbot-kit (test plugin, not published)",
   "type": "module",
   "license": "MIT",
@@ -47,5 +46,8 @@
     "qqbot-kit-plugin",
     "fun",
     "entertainment"
-  ]
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
 }

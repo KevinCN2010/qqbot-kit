@@ -399,6 +399,30 @@ qqbot scheduler remove daily
 
 按北京时间按天缓存。群主动图片可能受平台权限限制，被动回复通常可用。
 
+### plugin-fun
+
+娱乐工具箱：`/fun`、`/dice`、`/coin`、`/choose`、`/roll`、`/rps`、`/8ball`、`/fortune`、`/rate`、`/ship`、`/joke`、`/quote`、`/trivia`、`/guess`。
+
+```bash
+qqbot plugin add @qqbot-kit/plugin-fun --yes
+```
+
+### plugin-lab
+
+插件能力实验室，覆盖命令、事件、中间件、存储、DI、生命周期和消息发送。命令以 `/lab-` 开头，综合自检 `/lab-report`。
+
+```bash
+qqbot plugin add @qqbot-kit/plugin-lab --yes
+```
+
+### plugin-lab-sandbox
+
+沙箱能力实验室，覆盖沙箱命令、存储、事件、`fetch` 白名单和能力边界。命令以 `/sandbox-` 开头，综合自检 `/sandbox-report`。
+
+```bash
+qqbot plugin add @qqbot-kit/plugin-lab-sandbox --yes
+```
+
 ## 9. 本地开发
 
 ```bash

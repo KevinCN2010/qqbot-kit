@@ -1,11 +1,10 @@
 # @qqbot-kit/plugin-lab
 
-插件能力实验室，qqbot-kit 官方测试插件。**不发布到 npm**。
+插件能力实验室，qqbot-kit 官方测试插件。
 
-包含两个入口：
+主入口 `@qqbot-kit/plugin-lab` 自包含，启动时提供 `lab-service`，覆盖命令、事件、中间件、存储、DI、生命周期、消息发送。
 
-- `@qqbot-kit/plugin-lab-service`（`dist/service.js`）：提供 `lab-service`，用于测试 `provide` / `inject` / `resolve`。
-- `@qqbot-kit/plugin-lab`（`dist/index.js`）：主插件，覆盖命令、事件、中间件、存储、DI、生命周期、消息发送。
+`dist/service.js` 是可选入口，作为独立 provider 测试 `provide` / `inject` / `resolve`。
 
 ## 覆盖能力
 
@@ -32,20 +31,22 @@
 
 ## 安装
 
-先构建：
-
 ```bash
-pnpm --filter @qqbot-kit/plugin-lab build
+qqbot plugin add @qqbot-kit/plugin-lab --yes
 ```
 
-在机器人项目中添加两个本地条目：
+或：
+
+```bash
+npm install @qqbot-kit/plugin-lab@latest
+# 或
+pnpm add @qqbot-kit/plugin-lab@latest
+```
+
+配置：
 
 ```json
 {
-  "plugins": [
-    "file:/home/YanSui/Project/qqbot-kit/packages/plugin-lab/dist/service.js",
-    "file:/home/YanSui/Project/qqbot-kit/packages/plugin-lab"
-  ],
   "options": {
     "@qqbot-kit/plugin-lab": {
       "greeting": "lab ready",
@@ -57,10 +58,27 @@ pnpm --filter @qqbot-kit/plugin-lab build
 
 `owners` 为空时 `/lab-auth` 允许所有人；填入 senderId 后只允许列表内用户。
 
+需要单独测试 `inject` 时，可以额外添加 `dist/service.js`：
+
+```json
+{
+  "plugins": [
+    "@qqbot-kit/plugin-lab",
+    "file:/home/YanSui/Project/qqbot-kit/packages/plugin-lab/dist/service.js"
+  ]
+}
+```
+
+## 本地开发
+
+```bash
+pnpm --filter @qqbot-kit/plugin-lab build
+qqbot plugin add file:/home/YanSui/Project/qqbot-kit/packages/plugin-lab --yes
+```
+
 ## 说明
 
-- `private: true`，不会被 `pnpm publish` 发布。
 - 中间件只在 app scope 插件中注册才生效。
 - 命令消息不会触发 `bot:message`，但会触发 `bot:raw`。
 - `/lab-ttl` 会等待 400ms 验证 TTL。
-- `/lab-image` 发送 1x1 PNG；`/lab-file` 发送一个文本文件。
+- `/lab-image` 发送 64x64 PNG；`/lab-file` 发送一个文本文件。

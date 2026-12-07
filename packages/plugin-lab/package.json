@@ -1,7 +1,6 @@
 {
   "name": "@qqbot-kit/plugin-lab",
   "version": "0.1.0",
-  "private": true,
   "description": "Plugin capability lab for qqbot-kit (test plugin, not published)",
   "type": "module",
   "license": "MIT",
@@ -55,5 +54,8 @@
     "qqbot-kit-plugin",
     "lab",
     "test"
-  ]
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
 }
