@@ -510,9 +510,10 @@ export class SandboxedPlugin {
         case "api.delete":
           result = await bot.api.delete(String(args[0]));
           break;
-        case "api.getToken":
-          result = await bot.api.getToken();
-          break;
+        // NOTE: intentionally no "api.getToken" (and no getCredentials) case
+        // here. The child-side bot proxy rejects these methods, but the IPC
+        // channel is the real trust boundary: sandboxed code can send raw
+        // messages, so capability restrictions must be enforced host-side.
         case "getState":
           result = { connectionState: bot.connectionState, ping: bot.ping };
           break;
@@ -548,26 +549,56 @@ export class SandboxedPlugin {
     try {
       const allowed = this.options.manifest?.network ?? [];
       if (allowed.length === 0) throw new Error("sandbox network is disabled (declare qqbot.network)");
-      const url = new URL(String(message.url));
-      const hostAllowed = allowed.some(
-        (host) => host === "*" || url.hostname === host || url.hostname.endsWith(`.${host}`),
-      );
-      if (!hostAllowed) throw new Error(`sandbox network denied: ${url.hostname}`);
-      const response = await fetch(url, {
-        method: String(message.method ?? "GET"),
-        headers: message.headers as Record<string, string> | undefined,
-        body: message.bodyBase64 ? Buffer.from(String(message.bodyBase64), "base64") : undefined,
-        signal: AbortSignal.timeout(15_000),
-      });
+      let url = new URL(String(message.url));
+      let method = String(message.method ?? "GET");
+      let headers = message.headers as Record<string, string> | undefined;
+      let body: Buffer | undefined = message.bodyBase64
+        ? Buffer.from(String(message.bodyBase64), "base64")
+        : undefined;
+      let response!: Response;
+      let redirects = 0;
+      for (;;) {
+        if (url.protocol !== "http:" && url.protocol !== "https:") {
+          throw new Error(`sandbox fetch protocol denied: ${url.protocol}`);
+        }
+        // Re-validate every hop: fetch follows redirects itself, and the
+        // redirect target would otherwise bypass the hostname allowlist
+        // (classic SSRF pivot into internal/metadata endpoints).
+        const hostAllowed = allowed.some(
+          (host) => host === "*" || url.hostname === host || url.hostname.endsWith(`.${host}`),
+        );
+        if (!hostAllowed) throw new Error(`sandbox network denied: ${url.hostname}`);
+        response = await fetch(url, {
+          method,
+          headers,
+          body,
+          redirect: "manual",
+          signal: AbortSignal.timeout(15_000),
+        });
+        if (response.status >= 300 && response.status < 400) {
+          const location = response.headers.get("location");
+          if (!location) break;
+          if (++redirects > 5) throw new Error("sandbox fetch: too many redirects");
+          url = new URL(location, url);
+          // Redirects re-validate the URL above; drop the body on change of
+          // method semantics (307/308 keep it, others become GET).
+          if (response.status !== 307 && response.status !== 308 && (method === "POST" || method === "PUT" || method === "PATCH")) {
+            method = "GET";
+            body = undefined;
+          }
+          continue;
+        }
+        break;
+      }
       const buffer = Buffer.from(await response.arrayBuffer());
       if (buffer.length > 30 * 1024 * 1024) throw new Error("sandbox fetch response exceeds 30 MB");
-      const headers: Record<string, string> = {};
+      const responseHeaders: Record<string, string> = {};
       response.headers.forEach((value, key) => {
-        headers[key] = value;
+        responseHeaders[key] = value;
       });
       this.respond(id, true, {
         status: response.status,
-        headers,
+        headers: responseHeaders,
         bodyBase64: buffer.toString("base64"),
       });
     } catch (error) {
