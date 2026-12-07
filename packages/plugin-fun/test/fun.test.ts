@@ -6,6 +6,7 @@ import { getFortune } from "../src/fortune.js";
 import { evaluateGuess } from "../src/guess.js";
 import { hashString, pick, randomInt, stableScore } from "../src/random.js";
 import { judgeRps, parseRpsHand } from "../src/rps.js";
+import { isDestinedPair } from "../src/ship.js";
 
 function createMemoryStorage() {
   const map = new Map<string, unknown>();
@@ -123,6 +124,17 @@ describe("rps", () => {
   });
 });
 
+describe("ship", () => {
+  it("matches destined pairs regardless of order and case", () => {
+    expect(isDestinedPair("lyl", "lty")).toBe(true);
+    expect(isDestinedPair("LTY", "LYL")).toBe(true);
+    expect(isDestinedPair("liyilei", "luotianyan")).toBe(true);
+    expect(isDestinedPair("罗天燕", "李毅磊")).toBe(true);
+    expect(isDestinedPair("燕子", "燕随")).toBe(true);
+    expect(isDestinedPair("lyl", "someone")).toBe(false);
+  });
+});
+
 describe("guess", () => {
   it("evaluates guesses", () => {
     expect(evaluateGuess(50, 25)).toBe("low");
@@ -154,6 +166,20 @@ describe("commands", () => {
     const { registry } = setup();
     const { replies } = await runCommand(registry, "/fortune");
     expect(replies[0]?.content).toContain("今日运势");
+  });
+
+  it("locks destined pairs at 100%", async () => {
+    const { registry } = setup();
+    const { replies } = await runCommand(registry, "/ship lty lyl");
+    expect(replies[0]?.content).toContain("100%");
+    expect(replies[0]?.content).toContain("锁死");
+    expect(replies[0]?.content).toContain("99");
+  });
+
+  it("locks Chinese destined pairs at 100%", async () => {
+    const { registry } = setup();
+    const { replies } = await runCommand(registry, "/ship 罗天燕 李毅磊");
+    expect(replies[0]?.content).toContain("100%");
   });
 
   it("starts and stops a guess game", async () => {

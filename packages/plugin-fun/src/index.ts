@@ -12,6 +12,7 @@ import { getFortune } from "./fortune.js";
 import { evaluateGuess, type GuessState } from "./guess.js";
 import { pick, randomInt, stableScore } from "./random.js";
 import { judgeRps, parseRpsHand, RPS_LABELS } from "./rps.js";
+import { isDestinedPair } from "./ship.js";
 
 const GUESS_TTL_MS = 10 * 60 * 1000;
 
@@ -25,7 +26,7 @@ function commentFor(score: number, table: readonly { min: number; text: string }
 
 function choicesFrom(args: string[]): string[] {
   return args
-    .flatMap((part) => part.split(/[|，,]/))
+    .flatMap((part) => part.split(/[&×|，,]/))
     .map((part) => part.trim())
     .filter(Boolean);
 }
@@ -196,7 +197,11 @@ export default definePlugin({
         run: (c) => {
           const names = choicesFrom(c.args);
           if (names.length < 2) return "用法：/ship 名字1 名字2";
-          const [left, right] = names;
+          const left = names[0]!;
+          const right = names[1]!;
+          if (isDestinedPair(left, right)) {
+            return `${left} × ${right} 的配对指数：100%\n锁死，祝 99！`;
+          }
           const score = stableScore(`${left}+${right}`);
           return `${left} × ${right} 的配对指数：${score}%\n${commentFor(score, SHIP_COMMENTS)}`;
         },
