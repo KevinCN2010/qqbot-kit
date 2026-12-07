@@ -145,9 +145,9 @@ export async function createProject(options: CreateProjectOptions): Promise<stri
   }
 
   const packageManager = options.packageManager ?? projectPackageManager(options.cwd);
-  const coreVersion = options.local ? `file:${join(repoRoot(), "packages/core")}` : "^0.1.0";
-  const testingVersion = options.local ? `file:${join(repoRoot(), "packages/testing")}` : "^0.1.0";
-  const cliVersion = options.local ? `file:${join(repoRoot(), "packages/cli")}` : "^0.1.0";
+  const coreVersion = options.local ? `file:${join(repoRoot(), "packages/core")}` : "^0.1.3";
+  const testingVersion = options.local ? `file:${join(repoRoot(), "packages/testing")}` : "^0.1.3";
+  const cliVersion = options.local ? `file:${join(repoRoot(), "packages/cli")}` : "^0.1.3";
   const values: Record<string, string> = {
     name: options.name,
     description: options.description ?? `${options.name} — QQ 官方机器人`,
@@ -209,7 +209,7 @@ export async function initProject(options: {
     throw new CliError("当前目录已有 qqbot.config.ts，使用 --force 覆盖。", "CONFLICT");
   }
   const { dir: templateDir } = await loadTemplate(options.template ?? "basic");
-  const coreVersion = options.local ? `file:${join(repoRoot(), "packages/core")}` : "^0.1.0";
+  const coreVersion = options.local ? `file:${join(repoRoot(), "packages/core")}` : "^0.1.3";
   const values: Record<string, string> = {
     name: basename(target),
     description: `${basename(target)} — QQ 官方机器人`,
@@ -217,7 +217,7 @@ export async function initProject(options: {
     botAlias: options.botAlias ?? "default",
     coreVersion,
     testingVersion: coreVersion,
-    cliVersion: options.local ? `file:${join(repoRoot(), "packages/cli")}` : "^0.1.0",
+    cliVersion: options.local ? `file:${join(repoRoot(), "packages/cli")}` : "^0.1.3",
     sdkVersion: "^1.1.0",
     packageManager: "pnpm",
   };
@@ -263,7 +263,7 @@ export async function createPlugin(options: {
     throw new CliError(`目标目录非空：${target}`, "CONFLICT");
   }
   const { dir: templateDir } = await loadTemplate("plugin");
-  const coreVersion = options.local ? `file:${join(repoRoot(), "packages/core")}` : "^0.1.0";
+  const coreVersion = options.local ? `file:${join(repoRoot(), "packages/core")}` : "^0.1.3";
   const values: Record<string, string> = {
     name: options.name,
     displayName: options.name,

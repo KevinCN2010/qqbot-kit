@@ -29,7 +29,7 @@ import type {
   ResolvedBotConfig,
 } from "./types.js";
 
-const VERSION = "0.1.2";
+const VERSION = "0.1.3";
 
 export interface BotRuntime {
   config: ResolvedBotConfig;

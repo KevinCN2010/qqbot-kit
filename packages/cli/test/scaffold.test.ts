@@ -37,8 +37,11 @@ describe("scaffold", () => {
       dependencies: Record<string, string>;
       devDependencies: Record<string, string>;
     };
-    expect(pkg.dependencies["@qqbot-kit/core"]).toBe("^0.1.0");
-    expect(pkg.devDependencies["@qqbot-kit/cli"]).toBe("^0.1.0");
+    const corePkg = JSON.parse(
+      await readFile(new URL("../../core/package.json", import.meta.url), "utf8"),
+    ) as { version: string };
+    expect(pkg.dependencies["@qqbot-kit/core"]).toBe(`^${corePkg.version}`);
+    expect(pkg.devDependencies["@qqbot-kit/cli"]).toBe(`^${corePkg.version}`);
     const config = await readFile(join(target, "qqbot.config.ts"), "utf8");
     expect(config).toContain('alias: "default"');
   });

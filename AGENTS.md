@@ -59,7 +59,7 @@ QQ 官方机器人第三方开发框架与 CLI。CLI 与运行时均使用 Node.
 
 ## 当前版本
 
-`0.1.2`。发布使用 `node scripts/publish.mjs`，需要 npm OTP。
+`0.1.3`。发布使用 `node scripts/publish.mjs`，需要 npm OTP。
 
 ## 已知边界
 
@@ -67,5 +67,5 @@ QQ 官方机器人第三方开发框架与 CLI。CLI 与运行时均使用 Node.
 - 富媒体上传仅支持单聊/群聊；频道消息按官方字段透传。
 - Webhook 模式暂时不支持，CLI/运行时都会直接报错；请使用 WebSocket。
 - 沙箱是进程级最佳努力隔离：文件读取白名单、禁止子进程/Worker/addon，ESM hook + CJS `Module._load` 拦截常见网络模块，`fetch` 走域名白名单代理；仍无法防御自带原生二进制/WASM 网络实现的插件。沙箱不支持中间件、跨插件服务、流式消息和 `localPath` 媒体。
-- 沙箱命令的 zod `args`/`options` 不跨进程，沙箱内需手动解析 `c.args`。
+- 沙箱命令的 zod `args`/`options` 在子进程执行；未声明 `args` 时 `c.args` 是字符串数组。
 - 沙箱 allowlist 已覆盖 pnpm store 的依赖路径（`.../links/@qqbot-kit/core/<ver>/<hash>/node_modules`），修复 npm 安装场景下 `jiti` 读取被拒的问题；该修复尚未发布到 npm。
