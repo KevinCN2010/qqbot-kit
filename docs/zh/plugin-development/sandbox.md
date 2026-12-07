@@ -139,7 +139,7 @@ superagent
 @tencent-connect/qqbot-nodejs
 ```
 
-ESM 通过 `module.registerHooks` 的 resolve hook 拦截；CJS 通过 `Module._load` 补丁拦截。
+ESM 通过 `module.registerHooks` 的 resolve hook 拦截；CJS 通过 `Module._load` 补丁拦截。带不带 `node:` 前缀都拦截，`process.getBuiltinModule("http")` 同样被拒绝。
 
 框架内部模块放行：
 

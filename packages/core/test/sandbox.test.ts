@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { CommandRegistry } from "../src/commands.js";
@@ -29,7 +29,8 @@ describe("plugin sandbox", () => {
   it("runs commands in a child process and denies fs/network escapes", async () => {
     const secretPath = join(secretDir, "secret.txt");
     await writeFile(secretPath, "top-secret");
-    const pluginPath = join(dir, "plugin.mjs");
+    const pluginPath = join(dir, "node_modules", "@qqbot-kit", "plugin-test", "index.mjs");
+    await mkdir(join(dir, "node_modules", "@qqbot-kit", "plugin-test"), { recursive: true });
     await writeFile(
       pluginPath,
       `export default {
@@ -64,7 +65,37 @@ describe("plugin sandbox", () => {
         } catch {
           cjsNet = "denied";
         }
-        await c.reply("read=" + read + " net=" + net + " esm=" + esmNet + " cjs=" + cjsNet);
+        let esmBare = "ok";
+        try {
+          await import("http");
+        } catch {
+          esmBare = "denied";
+        }
+        let cjsBare = "ok";
+        try {
+          const { createRequire } = await import("node:module");
+          createRequire(import.meta.url)("child_process");
+        } catch {
+          cjsBare = "denied";
+        }
+        let getBuiltin = "unavailable";
+        try {
+          if (typeof process.getBuiltinModule === "function") {
+            process.getBuiltinModule("http");
+            getBuiltin = "ok";
+          }
+        } catch {
+          getBuiltin = "denied";
+        }
+        await c.reply(
+          "read=" + read +
+          " net=" + net +
+          " esm=" + esmNet +
+          " cjs=" + cjsNet +
+          " esmBare=" + esmBare +
+          " cjsBare=" + cjsBare +
+          " getBuiltin=" + getBuiltin,
+        );
       },
     });
   },
@@ -131,6 +162,8 @@ describe("plugin sandbox", () => {
       },
     } as never);
 
-    expect(replies).toEqual(["read=denied net=denied esm=denied cjs=denied"]);
+    expect(replies).toEqual([
+      "read=denied net=denied esm=denied cjs=denied esmBare=denied cjsBare=denied getBuiltin=denied",
+    ]);
   }, 30_000);
 });

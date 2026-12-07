@@ -137,16 +137,16 @@ const response = await fetch("https://api.example.com/data");
 
 ### 模块拦截
 
-直接加载以下模块会被拒绝：
+直接加载以下模块会被拒绝，带不带 `node:` 前缀都拦截：
 
 ```text
-node:net / http / https / tls / dns / dgram / http2
-node:child_process / worker_threads / cluster / inspector
+net / http / https / tls / dns / dgram / http2
+child_process / worker_threads / cluster / inspector
 ws / jiti / undici / axios / node-fetch / got / request / superagent
 @tencent-connect/qqbot-nodejs
 ```
 
-ESM 通过 resolve hook，CJS 通过 `Module._load` 补丁。
+ESM 通过 resolve hook，CJS 通过 `Module._load` 补丁；`process.getBuiltinModule("http")` 同样会被拒绝。
 
 ## 6. 能力矩阵
 

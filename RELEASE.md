@@ -3,6 +3,7 @@
 ## 内容
 
 - 修复 npm 插件包使用 `exports` 且未导出 `./package.json` 时无法解析入口的问题。
+- 修复沙箱模块黑名单可被裸标识符（`import "http"`、`require("child_process")`）绕过的问题；同时拦截 `process.getBuiltinModule`，并收紧 `@qqbot-kit/*` 框架白名单。
 
 ## 发布
 

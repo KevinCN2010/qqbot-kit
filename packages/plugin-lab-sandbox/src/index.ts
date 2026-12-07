@@ -177,6 +177,27 @@ export default definePlugin({
             checks.localPath = `blocked: ${messageOf(error)}`;
           }
 
+          try {
+            await import("http");
+            checks.bareHttp = "allowed";
+          } catch (error) {
+            checks.bareHttp = `blocked: ${messageOf(error)}`;
+          }
+
+          try {
+            const getBuiltin = (
+              process as unknown as { getBuiltinModule?: (id: string) => unknown }
+            ).getBuiltinModule;
+            if (typeof getBuiltin === "function") {
+              getBuiltin("http");
+              checks.getBuiltinHttp = "allowed";
+            } else {
+              checks.getBuiltinHttp = "unavailable";
+            }
+          } catch (error) {
+            checks.getBuiltinHttp = `blocked: ${messageOf(error)}`;
+          }
+
           return JSON.stringify(checks, null, 2);
         },
       }),

@@ -137,7 +137,7 @@ superagent
 @tencent-connect/qqbot-nodejs
 ```
 
-ESM uses `module.registerHooks`; CJS patches `Module._load`.
+ESM uses `module.registerHooks`; CJS patches `Module._load`. Both bare and `node:`-prefixed forms are blocked, as is `process.getBuiltinModule("http")`.
 
 Framework internals are allowed:
 

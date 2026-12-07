@@ -105,16 +105,16 @@ Matching:
 - 30 MB response limit
 - only `fetch`
 
-Blocked modules:
+Blocked modules (both bare and `node:`-prefixed forms):
 
 ```text
-node:net / http / https / tls / dns / dgram / http2
-node:child_process / worker_threads / cluster / inspector
+net / http / https / tls / dns / dgram / http2
+child_process / worker_threads / cluster / inspector
 ws / jiti / undici / axios / node-fetch / got / request / superagent
 @tencent-connect/qqbot-nodejs
 ```
 
-ESM uses a resolve hook; CJS patches `Module._load`.
+ESM uses a resolve hook; CJS patches `Module._load`; `process.getBuiltinModule("http")` is also rejected.
 
 ## 6. Capabilities
 

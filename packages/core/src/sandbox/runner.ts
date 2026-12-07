@@ -5,18 +5,21 @@ import type { CommandContext, CommandDefinition, CommandResult } from "../comman
 import type { PluginContext, PluginDefinition } from "../plugin.js";
 import type { Logger } from "../types.js";
 
-const BLOCKED_MODULES = new Set([
-  "node:net",
-  "node:http",
-  "node:https",
-  "node:tls",
-  "node:dns",
-  "node:dgram",
-  "node:http2",
-  "node:child_process",
-  "node:worker_threads",
-  "node:cluster",
-  "node:inspector",
+const BLOCKED_BUILTINS = new Set([
+  "net",
+  "http",
+  "https",
+  "tls",
+  "dns",
+  "dgram",
+  "http2",
+  "child_process",
+  "worker_threads",
+  "cluster",
+  "inspector",
+]);
+
+const BLOCKED_PACKAGES = new Set([
   "ws",
   "jiti",
   "undici",
@@ -28,9 +31,42 @@ const BLOCKED_MODULES = new Set([
   "@tencent-connect/qqbot-nodejs",
 ]);
 
+const BLOCKED_MODULES = new Set([
+  ...BLOCKED_BUILTINS,
+  ...[...BLOCKED_BUILTINS].map((name) => `node:${name}`),
+  ...BLOCKED_PACKAGES,
+]);
+
+function normalizeBuiltin(specifier: string): string {
+  return specifier.startsWith("node:") ? specifier.slice(5) : specifier;
+}
+
+function isBlockedPackage(specifier: string): boolean {
+  for (const name of BLOCKED_PACKAGES) {
+    if (specifier === name || specifier.startsWith(`${name}/`)) return true;
+  }
+  return false;
+}
+
+function isBlockedSpecifier(specifier: string): boolean {
+  return (
+    BLOCKED_MODULES.has(specifier) ||
+    BLOCKED_BUILTINS.has(normalizeBuiltin(specifier)) ||
+    isBlockedPackage(specifier)
+  );
+}
+
+function isBlockedResolved(url: string): boolean {
+  if (url.startsWith("node:")) return BLOCKED_BUILTINS.has(url.slice(5));
+  for (const name of BLOCKED_PACKAGES) {
+    if (url.includes(`/node_modules/${name}/`)) return true;
+  }
+  return false;
+}
+
 const FRAMEWORK_PARENTS = [
-  "/node_modules/@qqbot-kit/",
-  "/node_modules/@tencent-connect/",
+  "/node_modules/@qqbot-kit/core/",
+  "/node_modules/@tencent-connect/qqbot-nodejs/",
   "/node_modules/ws/",
   "/node_modules/jiti/",
 ];
@@ -40,10 +76,17 @@ function isFrameworkParent(parentPath: string): boolean {
 }
 
 const resolveHook: ResolveHookSync = (specifier, context, nextResolve) => {
-  if (BLOCKED_MODULES.has(specifier) && !isFrameworkParent(context.parentURL ?? "")) {
+  if (isFrameworkParent(context.parentURL ?? "")) {
+    return nextResolve(specifier, context);
+  }
+  if (isBlockedSpecifier(specifier)) {
     throw new Error(`sandbox: network/process module blocked: ${specifier}`);
   }
-  return nextResolve(specifier, context);
+  const resolved = nextResolve(specifier, context);
+  if (isBlockedResolved(resolved.url)) {
+    throw new Error(`sandbox: network/process module blocked: ${resolved.url}`);
+  }
+  return resolved;
 };
 registerHooks({ resolve: resolveHook });
 
@@ -54,11 +97,28 @@ moduleAny._load = function (
   parent: { filename?: string } | undefined,
   ...rest: unknown[]
 ): unknown {
-  if (typeof request === "string" && BLOCKED_MODULES.has(request) && !isFrameworkParent(parent?.filename ?? "")) {
+  if (
+    typeof request === "string" &&
+    !isFrameworkParent(parent?.filename ?? "") &&
+    isBlockedSpecifier(request)
+  ) {
     throw new Error(`sandbox: network/process module blocked: ${request}`);
   }
   return originalModuleLoad.call(this, request, parent, ...rest);
 };
+
+const processAny = process as unknown as {
+  getBuiltinModule?: (id: string) => unknown;
+};
+const originalGetBuiltinModule = processAny.getBuiltinModule;
+if (typeof originalGetBuiltinModule === "function") {
+  processAny.getBuiltinModule = (id: string) => {
+    if (BLOCKED_BUILTINS.has(normalizeBuiltin(id))) {
+      throw new Error(`sandbox: network/process module blocked: ${id}`);
+    }
+    return originalGetBuiltinModule.call(process, id);
+  };
+}
 
 interface HostMessage {
   type: string;
