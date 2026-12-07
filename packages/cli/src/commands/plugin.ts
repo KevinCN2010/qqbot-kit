@@ -1,5 +1,5 @@
 import type { Command } from "commander";
-import { existsSync } from "node:fs";
+import { existsSync, statSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import semver from "semver";
@@ -347,12 +347,18 @@ export function registerPluginCommands(program: Command): void {
           const spec = entrySpec(entry);
           const { name } = splitSpec(spec);
           if (isLocalSpec(spec)) {
-            const path = resolve(cwd, spec.startsWith("file:") ? spec.slice(5) : spec);
+            const local = spec.startsWith("file:") || spec.startsWith("link:") ? spec.slice(5) : spec;
+            const path = resolve(cwd, local);
+            const targetExists = existsSync(path);
+            const isDirectory = targetExists && statSync(path).isDirectory();
+            const hasPackage = isDirectory && existsSync(join(path, "package.json"));
             const locked = Object.values(lock.plugins).find((item) => item.spec === spec || item.path === path);
             checks.push({
               name,
-              status: existsSync(join(path, "package.json")) ? (locked ? "ok" : "warn") : "fail",
-              detail: `${path}${locked ? " · locked" : " · 未写入 qqbot.lock.json"}`,
+              status: targetExists ? (locked ? "ok" : "warn") : "fail",
+              detail: `${path}${hasPackage ? "" : " · 单文件/无 package.json"}${
+                locked ? " · locked" : " · 未写入 qqbot.lock.json"
+              }`,
             });
             continue;
           }
